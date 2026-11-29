@@ -89,7 +89,6 @@ class E7(Topology):
     )
 
 
-
   def get_list_of_k_phi_theta(self):
 
     k_amp, phi, theta, self.tilde_xi, self.first_eigenmode_index_split, self.second_eigenmode_index_split = get_list_of_k_phi_theta(max(self.k_max_list), self.k_list[0], self.LAx, 
@@ -179,7 +178,6 @@ def get_list_of_k_phi_theta(k_max, k_min, L_Ax, L_Ay, L_1y, L_2x, L_2z, x0):
     print(f"Intervals: \n 1 supspace - {subspace1_interval} \n 2 subspace - {subspace2_interval}")
                   
     return k_amp, phi, theta, tilde_xi, subspace1_interval, subspace2_interval
-
 
 
 @njit(nogil=True, parallel=False)

@@ -1,0 +1,1207 @@
+Sanity tests of fix_modes correlation matrices
+Symmetry tolerance (tests 1-3): max|lhs-rhs| / max|C| < 1e-05
+Test 4 tolerance: |C_l/C_l^CAMB - 1| < 0.1 for TT,EE,BB (TE normalised by sqrt(TT EE)); |C_l^XY|/sqrt(C_l^XX C_l^YY) < 0.1 for EB,TB; l >= 10
+====================================================================================================
+
+fix_modes_c_lmlpmp_tilted_E10_LA0.66_LAy0.0_LBx0.7_LBz1_LCy1.4_x=-0.1_0.34_0.0_lmax15.npy
+  l_max = 15
+  Test 1: C_{l m, l' -m'} = (-1)^{m+m'} C*_{l -m, l' m'}   (m'<0)
+    TT: APPROVED   rel_err = 1.19e-08   (worst at l,m,l',m' = 5,0,4,-4)
+    EE: APPROVED   rel_err = 5.83e-09   (worst at l,m,l',m' = 5,0,4,-4)
+    BB: APPROVED   rel_err = 7.64e-09   (worst at l,m,l',m' = 3,0,2,-2)
+    TE: APPROVED   rel_err = 2.32e-08   (worst at l,m,l',m' = 7,0,3,-1)
+    EB: APPROVED   rel_err = 1.28e-07   (worst at l,m,l',m' = 4,0,2,-2)
+    TB: APPROVED   rel_err = 3.26e-07   (worst at l,m,l',m' = 4,0,2,-2)
+  Test 2: C^{XX}_{l m, l' m'} = C^{XX*}_{l' m', l m}       (auto only)
+    TT: APPROVED   rel_err = 1.20e-08   (worst at l,m,l',m' = 2,-2,2,1)
+    EE: APPROVED   rel_err = 7.56e-09   (worst at l,m,l',m' = 3,-2,3,1)
+    BB: APPROVED   rel_err = 1.43e-08   (worst at l,m,l',m' = 2,-1,2,0)
+  Test 3: C_{l -m, l' -m'} = (-1)^{m+m'} C*_{l m, l' m'}
+    TT: APPROVED   rel_err = 3.00e-08   (worst at l,m,l',m' = 2,0,3,0)
+    EE: APPROVED   rel_err = 3.74e-08   (worst at l,m,l',m' = 2,0,3,0)
+    BB: APPROVED   rel_err = 1.43e-08   (worst at l,m,l',m' = 2,-1,2,0)
+    TE: APPROVED   rel_err = 6.09e-08   (worst at l,m,l',m' = 5,0,2,0)
+    EB: APPROVED   rel_err = 4.99e-07   (worst at l,m,l',m' = 2,-1,3,0)
+    TB: APPROVED   rel_err = 9.05e-07   (worst at l,m,l',m' = 2,-1,3,0)
+  Test 4: diagonal C_l vs covering space (CAMB), l >= 10
+    TT: APPROVED   max_rel_dev = 1.28e-02   (worst at l = 13)
+    EE: APPROVED   max_rel_dev = 1.24e-02   (worst at l = 11)
+    BB: APPROVED   max_rel_dev = 1.30e-02   (worst at l = 12)
+    TE: APPROVED   max_rel_dev = 2.20e-03   (worst at l = 15)
+    EB: APPROVED   max_rel_dev = 2.73e-10   (worst at l = 11)
+    TB: APPROVED   max_rel_dev = 2.41e-09   (worst at l = 10)
+  OVERALL: APPROVED
+
+fix_modes_c_lmlpmp_tilted_E10_LA0.73_LAy0.0_LBx0.7_LBz1_LCy1.4_x=-0.1_0.34_0.0_lmax15.npy
+  l_max = 15
+  Test 1: C_{l m, l' -m'} = (-1)^{m+m'} C*_{l -m, l' m'}   (m'<0)
+    TT: APPROVED   rel_err = 6.46e-09   (worst at l,m,l',m' = 5,0,4,-4)
+    EE: APPROVED   rel_err = 4.59e-09   (worst at l,m,l',m' = 5,0,4,-4)
+    BB: APPROVED   rel_err = 5.32e-09   (worst at l,m,l',m' = 5,0,2,-2)
+    TE: APPROVED   rel_err = 2.79e-08   (worst at l,m,l',m' = 5,0,3,-3)
+    EB: APPROVED   rel_err = 2.73e-07   (worst at l,m,l',m' = 4,0,3,-3)
+    TB: APPROVED   rel_err = 3.72e-07   (worst at l,m,l',m' = 6,0,5,-3)
+  Test 2: C^{XX}_{l m, l' m'} = C^{XX*}_{l' m', l m}       (auto only)
+    TT: APPROVED   rel_err = 1.51e-08   (worst at l,m,l',m' = 2,-2,2,1)
+    EE: APPROVED   rel_err = 5.85e-09   (worst at l,m,l',m' = 4,-2,4,1)
+    BB: APPROVED   rel_err = 1.29e-08   (worst at l,m,l',m' = 2,-2,2,1)
+  Test 3: C_{l -m, l' -m'} = (-1)^{m+m'} C*_{l m, l' m'}
+    TT: APPROVED   rel_err = 3.41e-08   (worst at l,m,l',m' = 2,0,3,0)
+    EE: APPROVED   rel_err = 4.21e-08   (worst at l,m,l',m' = 2,0,3,0)
+    BB: APPROVED   rel_err = 2.54e-08   (worst at l,m,l',m' = 2,0,3,0)
+    TE: APPROVED   rel_err = 8.03e-08   (worst at l,m,l',m' = 5,0,2,0)
+    EB: APPROVED   rel_err = 4.84e-07   (worst at l,m,l',m' = 2,-2,4,0)
+    TB: APPROVED   rel_err = 7.77e-07   (worst at l,m,l',m' = 3,-2,3,0)
+  Test 4: diagonal C_l vs covering space (CAMB), l >= 10
+    TT: APPROVED   max_rel_dev = 7.97e-03   (worst at l = 10)
+    EE: APPROVED   max_rel_dev = 1.10e-02   (worst at l = 12)
+    BB: APPROVED   max_rel_dev = 1.13e-02   (worst at l = 12)
+    TE: APPROVED   max_rel_dev = 1.41e-03   (worst at l = 10)
+    EB: APPROVED   max_rel_dev = 6.48e-10   (worst at l = 10)
+    TB: APPROVED   max_rel_dev = 4.58e-09   (worst at l = 10)
+  OVERALL: APPROVED
+
+fix_modes_c_lmlpmp_tilted_E10_LA0.80_LAy0.0_LBx0.7_LBz1_LCy1.4_x=-0.1_0.34_0.0_lmax15.npy
+  l_max = 15
+  Test 1: C_{l m, l' -m'} = (-1)^{m+m'} C*_{l -m, l' m'}   (m'<0)
+    TT: APPROVED   rel_err = 7.78e-09   (worst at l,m,l',m' = 5,0,4,-4)
+    EE: APPROVED   rel_err = 7.06e-09   (worst at l,m,l',m' = 5,0,4,-4)
+    BB: APPROVED   rel_err = 6.84e-09   (worst at l,m,l',m' = 3,0,2,-2)
+    TE: APPROVED   rel_err = 2.76e-08   (worst at l,m,l',m' = 7,0,3,-1)
+    EB: APPROVED   rel_err = 2.93e-07   (worst at l,m,l',m' = 5,0,3,-2)
+    TB: APPROVED   rel_err = 5.98e-07   (worst at l,m,l',m' = 4,0,3,-1)
+  Test 2: C^{XX}_{l m, l' m'} = C^{XX*}_{l' m', l m}       (auto only)
+    TT: APPROVED   rel_err = 9.84e-09   (worst at l,m,l',m' = 3,-1,3,0)
+    EE: APPROVED   rel_err = 4.23e-09   (worst at l,m,l',m' = 4,-3,4,2)
+    BB: APPROVED   rel_err = 6.09e-09   (worst at l,m,l',m' = 4,-1,4,0)
+  Test 3: C_{l -m, l' -m'} = (-1)^{m+m'} C*_{l m, l' m'}
+    TT: APPROVED   rel_err = 1.29e-08   (worst at l,m,l',m' = 2,0,3,0)
+    EE: APPROVED   rel_err = 1.12e-08   (worst at l,m,l',m' = 4,0,5,0)
+    BB: APPROVED   rel_err = 9.09e-09   (worst at l,m,l',m' = 2,0,5,0)
+    TE: APPROVED   rel_err = 5.11e-08   (worst at l,m,l',m' = 3,0,2,0)
+    EB: APPROVED   rel_err = 3.62e-07   (worst at l,m,l',m' = 2,-1,5,0)
+    TB: APPROVED   rel_err = 9.66e-07   (worst at l,m,l',m' = 3,-2,3,0)
+  Test 4: diagonal C_l vs covering space (CAMB), l >= 10
+    TT: APPROVED   max_rel_dev = 2.24e-03   (worst at l = 13)
+    EE: APPROVED   max_rel_dev = 1.06e-02   (worst at l = 12)
+    BB: APPROVED   max_rel_dev = 1.06e-02   (worst at l = 15)
+    TE: APPROVED   max_rel_dev = 4.53e-04   (worst at l = 12)
+    EB: APPROVED   max_rel_dev = 2.34e-10   (worst at l = 12)
+    TB: APPROVED   max_rel_dev = 8.78e-10   (worst at l = 12)
+  OVERALL: APPROVED
+
+fix_modes_c_lmlpmp_tilted_E10_LA0.88_LAy0.0_LBx0.7_LBz1_LCy1.4_x=-0.1_0.34_0.0_lmax15.npy
+  l_max = 15
+  Test 1: C_{l m, l' -m'} = (-1)^{m+m'} C*_{l -m, l' m'}   (m'<0)
+    TT: APPROVED   rel_err = 6.71e-09   (worst at l,m,l',m' = 5,0,3,-3)
+    EE: APPROVED   rel_err = 4.46e-09   (worst at l,m,l',m' = 3,0,2,-2)
+    BB: APPROVED   rel_err = 7.15e-09   (worst at l,m,l',m' = 5,0,4,-4)
+    TE: APPROVED   rel_err = 2.92e-08   (worst at l,m,l',m' = 7,0,2,-2)
+    EB: APPROVED   rel_err = 6.52e-07   (worst at l,m,l',m' = 3,0,2,-1)
+    TB: APPROVED   rel_err = 1.89e-06   (worst at l,m,l',m' = 3,0,2,-1)
+  Test 2: C^{XX}_{l m, l' m'} = C^{XX*}_{l' m', l m}       (auto only)
+    TT: APPROVED   rel_err = 1.30e-08   (worst at l,m,l',m' = 3,-3,3,0)
+    EE: APPROVED   rel_err = 6.39e-09   (worst at l,m,l',m' = 3,-3,3,2)
+    BB: APPROVED   rel_err = 7.68e-09   (worst at l,m,l',m' = 4,-4,4,1)
+  Test 3: C_{l -m, l' -m'} = (-1)^{m+m'} C*_{l m, l' m'}
+    TT: APPROVED   rel_err = 3.69e-08   (worst at l,m,l',m' = 2,0,3,0)
+    EE: APPROVED   rel_err = 9.73e-09   (worst at l,m,l',m' = 4,0,5,0)
+    BB: APPROVED   rel_err = 3.47e-08   (worst at l,m,l',m' = 2,0,3,0)
+    TE: APPROVED   rel_err = 7.79e-08   (worst at l,m,l',m' = 6,0,3,0)
+    EB: APPROVED   rel_err = 8.94e-07   (worst at l,m,l',m' = 3,-2,5,0)
+    TB: APPROVED   rel_err = 1.89e-06   (worst at l,m,l',m' = 3,0,2,-1)
+  Test 4: diagonal C_l vs covering space (CAMB), l >= 10
+    TT: APPROVED   max_rel_dev = 1.56e-03   (worst at l = 10)
+    EE: APPROVED   max_rel_dev = 1.05e-02   (worst at l = 12)
+    BB: APPROVED   max_rel_dev = 1.06e-02   (worst at l = 14)
+    TE: APPROVED   max_rel_dev = 6.83e-04   (worst at l = 10)
+    EB: APPROVED   max_rel_dev = 2.46e-10   (worst at l = 12)
+    TB: APPROVED   max_rel_dev = 1.05e-09   (worst at l = 11)
+  OVERALL: APPROVED
+
+fix_modes_c_lmlpmp_tilted_E10_LA0.95_LAy0.0_LBx0.7_LBz1_LCy1.4_x=-0.1_0.34_0.0_lmax15.npy
+  l_max = 15
+  Test 1: C_{l m, l' -m'} = (-1)^{m+m'} C*_{l -m, l' m'}   (m'<0)
+    TT: APPROVED   rel_err = 1.21e-08   (worst at l,m,l',m' = 3,0,2,-2)
+    EE: APPROVED   rel_err = 7.28e-09   (worst at l,m,l',m' = 3,0,2,-2)
+    BB: APPROVED   rel_err = 7.15e-09   (worst at l,m,l',m' = 3,0,2,-2)
+    TE: APPROVED   rel_err = 1.93e-08   (worst at l,m,l',m' = 7,0,4,-4)
+    EB: APPROVED   rel_err = 6.68e-07   (worst at l,m,l',m' = 4,0,2,-2)
+    TB: APPROVED   rel_err = 9.66e-07   (worst at l,m,l',m' = 4,0,2,-2)
+  Test 2: C^{XX}_{l m, l' m'} = C^{XX*}_{l' m', l m}       (auto only)
+    TT: APPROVED   rel_err = 1.36e-08   (worst at l,m,l',m' = 2,-2,2,1)
+    EE: APPROVED   rel_err = 4.24e-09   (worst at l,m,l',m' = 4,-3,4,0)
+    BB: APPROVED   rel_err = 7.95e-09   (worst at l,m,l',m' = 2,-1,2,0)
+  Test 3: C_{l -m, l' -m'} = (-1)^{m+m'} C*_{l m, l' m'}
+    TT: APPROVED   rel_err = 1.98e-08   (worst at l,m,l',m' = 2,0,3,0)
+    EE: APPROVED   rel_err = 4.20e-08   (worst at l,m,l',m' = 2,0,3,0)
+    BB: APPROVED   rel_err = 5.23e-08   (worst at l,m,l',m' = 2,0,3,0)
+    TE: APPROVED   rel_err = 7.48e-08   (worst at l,m,l',m' = 6,0,3,0)
+    EB: APPROVED   rel_err = 8.50e-07   (worst at l,m,l',m' = 4,-2,6,0)
+    TB: APPROVED   rel_err = 1.14e-06   (worst at l,m,l',m' = 2,-1,3,0)
+  Test 4: diagonal C_l vs covering space (CAMB), l >= 10
+    TT: APPROVED   max_rel_dev = 7.12e-04   (worst at l = 12)
+    EE: APPROVED   max_rel_dev = 1.05e-02   (worst at l = 12)
+    BB: APPROVED   max_rel_dev = 1.06e-02   (worst at l = 15)
+    TE: APPROVED   max_rel_dev = 2.92e-04   (worst at l = 11)
+    EB: APPROVED   max_rel_dev = 5.41e-10   (worst at l = 10)
+    TB: APPROVED   max_rel_dev = 1.46e-09   (worst at l = 10)
+  OVERALL: APPROVED
+
+fix_modes_c_lmlpmp_tilted_E7_LA0.66_LAy0.0_Ly1.4_L2x0.7_L2z1_x=-0.1_0.34_0.0_lmax60.npy
+  l_max = 15
+  Test 1: C_{l m, l' -m'} = (-1)^{m+m'} C*_{l -m, l' m'}   (m'<0)
+    TT: APPROVED   rel_err = 2.38e-08   (worst at l,m,l',m' = 3,0,2,-1)
+    EE: APPROVED   rel_err = 8.16e-09   (worst at l,m,l',m' = 3,0,2,-2)
+    BB: APPROVED   rel_err = 7.80e-09   (worst at l,m,l',m' = 3,0,2,-2)
+    TE: APPROVED   rel_err = 2.34e-08   (worst at l,m,l',m' = 7,0,2,-2)
+    EB: APPROVED   rel_err = 3.48e-07   (worst at l,m,l',m' = 4,0,2,-1)
+    TB: APPROVED   rel_err = 1.08e-06   (worst at l,m,l',m' = 4,0,2,-1)
+  Test 2: C^{XX}_{l m, l' m'} = C^{XX*}_{l' m', l m}       (auto only)
+    TT: APPROVED   rel_err = 1.20e-09   (worst at l,m,l',m' = 3,-3,3,1)
+    EE: APPROVED   rel_err = 1.44e-09   (worst at l,m,l',m' = 3,-3,3,0)
+    BB: APPROVED   rel_err = 1.23e-09   (worst at l,m,l',m' = 3,-3,3,1)
+  Test 3: C_{l -m, l' -m'} = (-1)^{m+m'} C*_{l m, l' m'}
+    TT: APPROVED   rel_err = 2.38e-08   (worst at l,m,l',m' = 2,-1,3,0)
+    EE: APPROVED   rel_err = 2.87e-08   (worst at l,m,l',m' = 2,0,3,0)
+    BB: APPROVED   rel_err = 2.54e-08   (worst at l,m,l',m' = 3,0,4,0)
+    TE: APPROVED   rel_err = 5.23e-08   (worst at l,m,l',m' = 3,0,2,0)
+    EB: APPROVED   rel_err = 3.48e-07   (worst at l,m,l',m' = 4,0,2,-1)
+    TB: APPROVED   rel_err = 1.08e-06   (worst at l,m,l',m' = 4,0,2,-1)
+  Test 4: diagonal C_l vs covering space (CAMB), l >= 10
+    TT: APPROVED   max_rel_dev = 9.49e-03   (worst at l = 11)
+    EE: APPROVED   max_rel_dev = 1.13e-02   (worst at l = 15)
+    BB: APPROVED   max_rel_dev = 1.10e-02   (worst at l = 12)
+    TE: APPROVED   max_rel_dev = 2.08e-03   (worst at l = 15)
+    EB: APPROVED   max_rel_dev = 1.50e-10   (worst at l = 10)
+    TB: APPROVED   max_rel_dev = 5.79e-10   (worst at l = 10)
+  OVERALL: APPROVED
+
+fix_modes_c_lmlpmp_tilted_E7_LA0.73_LAy0.0_Ly1.4_L2x0.7_L2z1_x=-0.1_0.34_0.0_lmax60.npy
+  l_max = 15
+  Test 1: C_{l m, l' -m'} = (-1)^{m+m'} C*_{l -m, l' m'}   (m'<0)
+    TT: APPROVED   rel_err = 1.25e-08   (worst at l,m,l',m' = 3,0,2,-1)
+    EE: APPROVED   rel_err = 8.25e-09   (worst at l,m,l',m' = 3,0,2,-1)
+    BB: APPROVED   rel_err = 8.57e-09   (worst at l,m,l',m' = 3,0,2,-1)
+    TE: APPROVED   rel_err = 2.61e-08   (worst at l,m,l',m' = 5,0,2,-2)
+    EB: APPROVED   rel_err = 1.93e-07   (worst at l,m,l',m' = 4,0,2,-1)
+    TB: APPROVED   rel_err = 9.67e-07   (worst at l,m,l',m' = 4,0,2,-1)
+  Test 2: C^{XX}_{l m, l' m'} = C^{XX*}_{l' m', l m}       (auto only)
+    TT: APPROVED   rel_err = 2.43e-09   (worst at l,m,l',m' = 3,-3,3,1)
+    EE: APPROVED   rel_err = 1.63e-09   (worst at l,m,l',m' = 3,-3,3,1)
+    BB: APPROVED   rel_err = 2.31e-09   (worst at l,m,l',m' = 3,-3,3,1)
+  Test 3: C_{l -m, l' -m'} = (-1)^{m+m'} C*_{l m, l' m'}
+    TT: APPROVED   rel_err = 4.18e-08   (worst at l,m,l',m' = 2,0,3,0)
+    EE: APPROVED   rel_err = 1.60e-08   (worst at l,m,l',m' = 2,0,3,0)
+    BB: APPROVED   rel_err = 8.57e-09   (worst at l,m,l',m' = 2,-1,3,0)
+    TE: APPROVED   rel_err = 7.74e-08   (worst at l,m,l',m' = 5,0,2,0)
+    EB: APPROVED   rel_err = 4.38e-07   (worst at l,m,l',m' = 2,-1,4,0)
+    TB: APPROVED   rel_err = 1.05e-06   (worst at l,m,l',m' = 4,-3,4,0)
+  Test 4: diagonal C_l vs covering space (CAMB), l >= 10
+    TT: APPROVED   max_rel_dev = 5.06e-03   (worst at l = 10)
+    EE: APPROVED   max_rel_dev = 1.10e-02   (worst at l = 12)
+    BB: APPROVED   max_rel_dev = 1.13e-02   (worst at l = 12)
+    TE: APPROVED   max_rel_dev = 7.12e-04   (worst at l = 10)
+    EB: APPROVED   max_rel_dev = 1.11e-10   (worst at l = 13)
+    TB: APPROVED   max_rel_dev = 6.06e-10   (worst at l = 11)
+  OVERALL: APPROVED
+
+fix_modes_c_lmlpmp_tilted_E7_LA0.80_LAy0.0_Ly1.4_L2x0.7_L2z1_x=-0.1_0.34_0.0_lmax60.npy
+  l_max = 15
+  Test 1: C_{l m, l' -m'} = (-1)^{m+m'} C*_{l -m, l' m'}   (m'<0)
+    TT: APPROVED   rel_err = 1.29e-08   (worst at l,m,l',m' = 4,0,3,-3)
+    EE: APPROVED   rel_err = 1.44e-08   (worst at l,m,l',m' = 3,0,2,-2)
+    BB: APPROVED   rel_err = 6.82e-09   (worst at l,m,l',m' = 3,0,2,-1)
+    TE: APPROVED   rel_err = 2.87e-08   (worst at l,m,l',m' = 5,0,2,-2)
+    EB: APPROVED   rel_err = 1.11e-06   (worst at l,m,l',m' = 4,0,2,-1)
+    TB: APPROVED   rel_err = 1.60e-06   (worst at l,m,l',m' = 4,0,2,-1)
+  Test 2: C^{XX}_{l m, l' m'} = C^{XX*}_{l' m', l m}       (auto only)
+    TT: APPROVED   rel_err = 1.12e-09   (worst at l,m,l',m' = 4,-1,4,0)
+    EE: APPROVED   rel_err = 2.38e-09   (worst at l,m,l',m' = 4,-1,4,0)
+    BB: APPROVED   rel_err = 1.56e-09   (worst at l,m,l',m' = 4,-1,4,0)
+  Test 3: C_{l -m, l' -m'} = (-1)^{m+m'} C*_{l m, l' m'}
+    TT: APPROVED   rel_err = 1.29e-08   (worst at l,m,l',m' = 3,-3,4,0)
+    EE: APPROVED   rel_err = 1.57e-08   (worst at l,m,l',m' = 4,0,5,0)
+    BB: APPROVED   rel_err = 8.25e-09   (worst at l,m,l',m' = 3,0,4,0)
+    TE: APPROVED   rel_err = 4.50e-08   (worst at l,m,l',m' = 6,0,3,0)
+    EB: APPROVED   rel_err = 1.11e-06   (worst at l,m,l',m' = 4,0,2,-1)
+    TB: APPROVED   rel_err = 1.71e-06   (worst at l,m,l',m' = 2,-1,2,0)
+  Test 4: diagonal C_l vs covering space (CAMB), l >= 10
+    TT: APPROVED   max_rel_dev = 1.33e-03   (worst at l = 11)
+    EE: APPROVED   max_rel_dev = 1.05e-02   (worst at l = 12)
+    BB: APPROVED   max_rel_dev = 1.07e-02   (worst at l = 15)
+    TE: APPROVED   max_rel_dev = 5.04e-04   (worst at l = 11)
+    EB: APPROVED   max_rel_dev = 5.56e-11   (worst at l = 14)
+    TB: APPROVED   max_rel_dev = 2.78e-10   (worst at l = 10)
+  OVERALL: APPROVED
+
+fix_modes_c_lmlpmp_tilted_E7_LA0.88_LAy0.0_Ly1.4_L2x0.7_L2z1_x=-0.1_0.34_0.0_lmax60.npy
+  l_max = 15
+  Test 1: C_{l m, l' -m'} = (-1)^{m+m'} C*_{l -m, l' m'}   (m'<0)
+    TT: APPROVED   rel_err = 1.12e-08   (worst at l,m,l',m' = 5,0,4,-4)
+    EE: APPROVED   rel_err = 8.60e-09   (worst at l,m,l',m' = 5,0,4,-4)
+    BB: APPROVED   rel_err = 7.54e-09   (worst at l,m,l',m' = 3,0,2,-1)
+    TE: APPROVED   rel_err = 2.71e-08   (worst at l,m,l',m' = 9,0,4,-4)
+    EB: APPROVED   rel_err = 6.30e-07   (worst at l,m,l',m' = 4,0,2,-1)
+    TB: APPROVED   rel_err = 9.89e-07   (worst at l,m,l',m' = 5,0,3,-2)
+  Test 2: C^{XX}_{l m, l' m'} = C^{XX*}_{l' m', l m}       (auto only)
+    TT: APPROVED   rel_err = 1.51e-09   (worst at l,m,l',m' = 3,-3,3,1)
+    EE: APPROVED   rel_err = 1.49e-09   (worst at l,m,l',m' = 2,-2,2,1)
+    BB: APPROVED   rel_err = 1.54e-09   (worst at l,m,l',m' = 3,-3,3,1)
+  Test 3: C_{l -m, l' -m'} = (-1)^{m+m'} C*_{l m, l' m'}
+    TT: APPROVED   rel_err = 1.12e-08   (worst at l,m,l',m' = 4,-4,5,0)
+    EE: APPROVED   rel_err = 1.80e-08   (worst at l,m,l',m' = 2,0,3,0)
+    BB: APPROVED   rel_err = 1.65e-08   (worst at l,m,l',m' = 2,0,3,0)
+    TE: APPROVED   rel_err = 4.63e-08   (worst at l,m,l',m' = 7,0,4,0)
+    EB: APPROVED   rel_err = 6.50e-07   (worst at l,m,l',m' = 4,-2,6,0)
+    TB: APPROVED   rel_err = 1.65e-06   (worst at l,m,l',m' = 3,-2,3,0)
+  Test 4: diagonal C_l vs covering space (CAMB), l >= 10
+    TT: APPROVED   max_rel_dev = 4.21e-04   (worst at l = 12)
+    EE: APPROVED   max_rel_dev = 1.05e-02   (worst at l = 12)
+    BB: APPROVED   max_rel_dev = 1.06e-02   (worst at l = 15)
+    TE: APPROVED   max_rel_dev = 3.35e-04   (worst at l = 10)
+    EB: APPROVED   max_rel_dev = 2.02e-10   (worst at l = 10)
+    TB: APPROVED   max_rel_dev = 1.05e-09   (worst at l = 11)
+  OVERALL: APPROVED
+
+fix_modes_c_lmlpmp_tilted_E7_LA0.95_LAy0.0_Ly1.4_L2x0.7_L2z1_x=-0.1_0.34_0.0_lmax60.npy
+  l_max = 15
+  Test 1: C_{l m, l' -m'} = (-1)^{m+m'} C*_{l -m, l' m'}   (m'<0)
+    TT: APPROVED   rel_err = 8.13e-09   (worst at l,m,l',m' = 3,0,2,-2)
+    EE: APPROVED   rel_err = 4.35e-09   (worst at l,m,l',m' = 5,0,4,-1)
+    BB: APPROVED   rel_err = 6.43e-09   (worst at l,m,l',m' = 5,0,4,-4)
+    TE: APPROVED   rel_err = 4.41e-08   (worst at l,m,l',m' = 6,0,3,-3)
+    EB: APPROVED   rel_err = 1.12e-06   (worst at l,m,l',m' = 5,0,3,-2)
+    TB: APPROVED   rel_err = 1.67e-06   (worst at l,m,l',m' = 4,0,2,-1)
+  Test 2: C^{XX}_{l m, l' m'} = C^{XX*}_{l' m', l m}       (auto only)
+    TT: APPROVED   rel_err = 1.38e-09   (worst at l,m,l',m' = 3,-1,3,0)
+    EE: APPROVED   rel_err = 1.37e-09   (worst at l,m,l',m' = 2,-2,2,1)
+    BB: APPROVED   rel_err = 1.11e-09   (worst at l,m,l',m' = 3,-1,3,0)
+  Test 3: C_{l -m, l' -m'} = (-1)^{m+m'} C*_{l m, l' m'}
+    TT: APPROVED   rel_err = 2.71e-08   (worst at l,m,l',m' = 2,0,3,0)
+    EE: APPROVED   rel_err = 1.28e-08   (worst at l,m,l',m' = 3,0,4,0)
+    BB: APPROVED   rel_err = 1.29e-08   (worst at l,m,l',m' = 2,0,3,0)
+    TE: APPROVED   rel_err = 4.60e-08   (worst at l,m,l',m' = 5,0,2,0)
+    EB: APPROVED   rel_err = 1.12e-06   (worst at l,m,l',m' = 5,0,3,-2)
+    TB: APPROVED   rel_err = 1.67e-06   (worst at l,m,l',m' = 4,0,2,-1)
+  Test 4: diagonal C_l vs covering space (CAMB), l >= 10
+    TT: APPROVED   max_rel_dev = 2.77e-04   (worst at l = 10)
+    EE: APPROVED   max_rel_dev = 1.05e-02   (worst at l = 12)
+    BB: APPROVED   max_rel_dev = 1.06e-02   (worst at l = 15)
+    TE: APPROVED   max_rel_dev = 3.22e-04   (worst at l = 10)
+    EB: APPROVED   max_rel_dev = 9.33e-11   (worst at l = 13)
+    TB: APPROVED   max_rel_dev = 2.24e-10   (worst at l = 10)
+  OVERALL: APPROVED
+
+fix_modes_c_lmlpmp_tilted_E8_LA0.66_LAy0.0_LBx0.7_LBz1_LCy1.4_x=-0.1_0.34_0.0_lmax15.npy
+  l_max = 15
+  Test 1: C_{l m, l' -m'} = (-1)^{m+m'} C*_{l -m, l' m'}   (m'<0)
+    TT: APPROVED   rel_err = 5.63e-09   (worst at l,m,l',m' = 4,0,2,-1)
+    EE: APPROVED   rel_err = 2.41e-09   (worst at l,m,l',m' = 4,0,3,-2)
+    BB: APPROVED   rel_err = 4.95e-09   (worst at l,m,l',m' = 5,0,3,-3)
+    TE: APPROVED   rel_err = 1.90e-08   (worst at l,m,l',m' = 5,0,2,-2)
+    EB: APPROVED   rel_err = 3.25e-07   (worst at l,m,l',m' = 4,0,2,-2)
+    TB: APPROVED   rel_err = 6.13e-07   (worst at l,m,l',m' = 3,0,2,-1)
+  Test 2: C^{XX}_{l m, l' m'} = C^{XX*}_{l' m', l m}       (auto only)
+    TT: APPROVED   rel_err = 1.53e-08   (worst at l,m,l',m' = 2,-2,2,1)
+    EE: APPROVED   rel_err = 6.31e-09   (worst at l,m,l',m' = 2,-2,2,1)
+    BB: APPROVED   rel_err = 1.64e-08   (worst at l,m,l',m' = 2,-2,2,1)
+  Test 3: C_{l -m, l' -m'} = (-1)^{m+m'} C*_{l m, l' m'}
+    TT: APPROVED   rel_err = 2.99e-08   (worst at l,m,l',m' = 2,0,3,0)
+    EE: APPROVED   rel_err = 1.39e-08   (worst at l,m,l',m' = 2,0,3,0)
+    BB: APPROVED   rel_err = 1.15e-08   (worst at l,m,l',m' = 2,0,3,0)
+    TE: APPROVED   rel_err = 5.72e-08   (worst at l,m,l',m' = 5,0,2,0)
+    EB: APPROVED   rel_err = 6.37e-07   (worst at l,m,l',m' = 2,-1,3,0)
+    TB: APPROVED   rel_err = 6.13e-07   (worst at l,m,l',m' = 3,0,2,-1)
+  Test 4: diagonal C_l vs covering space (CAMB), l >= 10
+    TT: APPROVED   max_rel_dev = 6.03e-03   (worst at l = 10)
+    EE: APPROVED   max_rel_dev = 1.06e-02   (worst at l = 15)
+    BB: APPROVED   max_rel_dev = 1.09e-02   (worst at l = 12)
+    TE: APPROVED   max_rel_dev = 1.34e-03   (worst at l = 15)
+    EB: APPROVED   max_rel_dev = 2.12e-10   (worst at l = 13)
+    TB: APPROVED   max_rel_dev = 1.54e-09   (worst at l = 11)
+  OVERALL: APPROVED
+
+fix_modes_c_lmlpmp_tilted_E8_LA0.73_LAy0.0_LBx0.7_LBz1_LCy1.4_x=-0.1_0.34_0.0_lmax15.npy
+  l_max = 15
+  Test 1: C_{l m, l' -m'} = (-1)^{m+m'} C*_{l -m, l' m'}   (m'<0)
+    TT: APPROVED   rel_err = 4.65e-09   (worst at l,m,l',m' = 3,0,2,-2)
+    EE: APPROVED   rel_err = 2.45e-09   (worst at l,m,l',m' = 4,0,3,-2)
+    BB: APPROVED   rel_err = 7.47e-09   (worst at l,m,l',m' = 3,0,2,-2)
+    TE: APPROVED   rel_err = 1.84e-08   (worst at l,m,l',m' = 4,0,2,-1)
+    EB: APPROVED   rel_err = 3.67e-07   (worst at l,m,l',m' = 3,0,2,-1)
+    TB: APPROVED   rel_err = 7.18e-07   (worst at l,m,l',m' = 3,0,2,-1)
+  Test 2: C^{XX}_{l m, l' m'} = C^{XX*}_{l' m', l m}       (auto only)
+    TT: APPROVED   rel_err = 7.89e-09   (worst at l,m,l',m' = 2,-2,2,1)
+    EE: APPROVED   rel_err = 6.00e-09   (worst at l,m,l',m' = 3,-2,3,1)
+    BB: APPROVED   rel_err = 9.34e-09   (worst at l,m,l',m' = 3,-3,3,0)
+  Test 3: C_{l -m, l' -m'} = (-1)^{m+m'} C*_{l m, l' m'}
+    TT: APPROVED   rel_err = 2.66e-08   (worst at l,m,l',m' = 2,0,3,0)
+    EE: APPROVED   rel_err = 3.47e-08   (worst at l,m,l',m' = 2,0,3,0)
+    BB: APPROVED   rel_err = 2.93e-08   (worst at l,m,l',m' = 2,0,3,0)
+    TE: APPROVED   rel_err = 7.73e-08   (worst at l,m,l',m' = 3,0,2,0)
+    EB: APPROVED   rel_err = 3.67e-07   (worst at l,m,l',m' = 3,0,2,-1)
+    TB: APPROVED   rel_err = 7.18e-07   (worst at l,m,l',m' = 3,0,2,-1)
+  Test 4: diagonal C_l vs covering space (CAMB), l >= 10
+    TT: APPROVED   max_rel_dev = 3.53e-03   (worst at l = 10)
+    EE: APPROVED   max_rel_dev = 1.07e-02   (worst at l = 12)
+    BB: APPROVED   max_rel_dev = 1.09e-02   (worst at l = 12)
+    TE: APPROVED   max_rel_dev = 3.88e-04   (worst at l = 10)
+    EB: APPROVED   max_rel_dev = 1.70e-10   (worst at l = 15)
+    TB: APPROVED   max_rel_dev = 6.10e-10   (worst at l = 11)
+  OVERALL: APPROVED
+
+fix_modes_c_lmlpmp_tilted_E8_LA0.80_LAy0.0_LBx0.7_LBz1_LCy1.4_x=-0.1_0.34_0.0_lmax15.npy
+  l_max = 15
+  Test 1: C_{l m, l' -m'} = (-1)^{m+m'} C*_{l -m, l' m'}   (m'<0)
+    TT: APPROVED   rel_err = 5.95e-09   (worst at l,m,l',m' = 5,0,4,-4)
+    EE: APPROVED   rel_err = 3.12e-09   (worst at l,m,l',m' = 3,0,2,-2)
+    BB: APPROVED   rel_err = 4.60e-09   (worst at l,m,l',m' = 3,0,2,-2)
+    TE: APPROVED   rel_err = 2.41e-08   (worst at l,m,l',m' = 5,0,2,-2)
+    EB: APPROVED   rel_err = 2.46e-07   (worst at l,m,l',m' = 4,0,3,-3)
+    TB: APPROVED   rel_err = 8.41e-07   (worst at l,m,l',m' = 3,0,2,-1)
+  Test 2: C^{XX}_{l m, l' m'} = C^{XX*}_{l' m', l m}       (auto only)
+    TT: APPROVED   rel_err = 1.16e-08   (worst at l,m,l',m' = 2,-2,2,1)
+    EE: APPROVED   rel_err = 3.85e-09   (worst at l,m,l',m' = 3,-2,3,1)
+    BB: APPROVED   rel_err = 9.26e-09   (worst at l,m,l',m' = 2,-2,2,1)
+  Test 3: C_{l -m, l' -m'} = (-1)^{m+m'} C*_{l m, l' m'}
+    TT: APPROVED   rel_err = 2.74e-08   (worst at l,m,l',m' = 2,0,3,0)
+    EE: APPROVED   rel_err = 8.03e-09   (worst at l,m,l',m' = 4,0,5,0)
+    BB: APPROVED   rel_err = 1.95e-08   (worst at l,m,l',m' = 2,0,3,0)
+    TE: APPROVED   rel_err = 5.37e-08   (worst at l,m,l',m' = 6,0,3,0)
+    EB: APPROVED   rel_err = 4.88e-07   (worst at l,m,l',m' = 2,-2,4,0)
+    TB: APPROVED   rel_err = 8.41e-07   (worst at l,m,l',m' = 3,0,2,-1)
+  Test 4: diagonal C_l vs covering space (CAMB), l >= 10
+    TT: APPROVED   max_rel_dev = 1.04e-03   (worst at l = 11)
+    EE: APPROVED   max_rel_dev = 1.05e-02   (worst at l = 12)
+    BB: APPROVED   max_rel_dev = 1.07e-02   (worst at l = 15)
+    TE: APPROVED   max_rel_dev = 4.30e-04   (worst at l = 11)
+    EB: APPROVED   max_rel_dev = 1.66e-10   (worst at l = 14)
+    TB: APPROVED   max_rel_dev = 6.80e-10   (worst at l = 10)
+  OVERALL: APPROVED
+
+fix_modes_c_lmlpmp_tilted_E8_LA0.88_LAy0.0_LBx0.7_LBz1_LCy1.4_x=-0.1_0.34_0.0_lmax15.npy
+  l_max = 15
+  Test 1: C_{l m, l' -m'} = (-1)^{m+m'} C*_{l -m, l' m'}   (m'<0)
+    TT: APPROVED   rel_err = 3.54e-09   (worst at l,m,l',m' = 5,0,4,-4)
+    EE: APPROVED   rel_err = 2.82e-09   (worst at l,m,l',m' = 5,0,4,-4)
+    BB: APPROVED   rel_err = 5.10e-09   (worst at l,m,l',m' = 3,0,2,-2)
+    TE: APPROVED   rel_err = 3.22e-08   (worst at l,m,l',m' = 5,0,2,-2)
+    EB: APPROVED   rel_err = 3.97e-07   (worst at l,m,l',m' = 3,0,2,-1)
+    TB: APPROVED   rel_err = 1.13e-06   (worst at l,m,l',m' = 3,0,2,-1)
+  Test 2: C^{XX}_{l m, l' m'} = C^{XX*}_{l' m', l m}       (auto only)
+    TT: APPROVED   rel_err = 6.65e-09   (worst at l,m,l',m' = 3,-3,3,0)
+    EE: APPROVED   rel_err = 3.82e-09   (worst at l,m,l',m' = 3,-1,3,0)
+    BB: APPROVED   rel_err = 8.96e-09   (worst at l,m,l',m' = 3,-2,3,1)
+  Test 3: C_{l -m, l' -m'} = (-1)^{m+m'} C*_{l m, l' m'}
+    TT: APPROVED   rel_err = 2.73e-08   (worst at l,m,l',m' = 3,0,4,0)
+    EE: APPROVED   rel_err = 1.52e-08   (worst at l,m,l',m' = 2,0,3,0)
+    BB: APPROVED   rel_err = 2.01e-08   (worst at l,m,l',m' = 2,0,3,0)
+    TE: APPROVED   rel_err = 4.90e-08   (worst at l,m,l',m' = 2,0,3,0)
+    EB: APPROVED   rel_err = 5.91e-07   (worst at l,m,l',m' = 3,-2,5,0)
+    TB: APPROVED   rel_err = 1.13e-06   (worst at l,m,l',m' = 3,0,2,-1)
+  Test 4: diagonal C_l vs covering space (CAMB), l >= 10
+    TT: APPROVED   max_rel_dev = 2.78e-04   (worst at l = 13)
+    EE: APPROVED   max_rel_dev = 1.05e-02   (worst at l = 12)
+    BB: APPROVED   max_rel_dev = 1.06e-02   (worst at l = 15)
+    TE: APPROVED   max_rel_dev = 2.61e-04   (worst at l = 11)
+    EB: APPROVED   max_rel_dev = 1.72e-10   (worst at l = 12)
+    TB: APPROVED   max_rel_dev = 1.12e-09   (worst at l = 10)
+  OVERALL: APPROVED
+
+fix_modes_c_lmlpmp_tilted_E8_LA0.95_LAy0.0_LBx0.7_LBz1_LCy1.4_x=-0.1_0.34_0.0_lmax15.npy
+  l_max = 15
+  Test 1: C_{l m, l' -m'} = (-1)^{m+m'} C*_{l -m, l' m'}   (m'<0)
+    TT: APPROVED   rel_err = 5.93e-09   (worst at l,m,l',m' = 3,0,2,-2)
+    EE: APPROVED   rel_err = 4.98e-09   (worst at l,m,l',m' = 3,0,2,-2)
+    BB: APPROVED   rel_err = 6.36e-09   (worst at l,m,l',m' = 3,0,2,-2)
+    TE: APPROVED   rel_err = 1.79e-08   (worst at l,m,l',m' = 7,0,4,-4)
+    EB: APPROVED   rel_err = 5.65e-07   (worst at l,m,l',m' = 4,0,2,-2)
+    TB: APPROVED   rel_err = 7.11e-07   (worst at l,m,l',m' = 4,0,2,-2)
+  Test 2: C^{XX}_{l m, l' m'} = C^{XX*}_{l' m', l m}       (auto only)
+    TT: APPROVED   rel_err = 6.51e-09   (worst at l,m,l',m' = 2,-2,2,1)
+    EE: APPROVED   rel_err = 5.98e-09   (worst at l,m,l',m' = 2,-2,2,1)
+    BB: APPROVED   rel_err = 7.21e-09   (worst at l,m,l',m' = 2,-1,2,0)
+  Test 3: C_{l -m, l' -m'} = (-1)^{m+m'} C*_{l m, l' m'}
+    TT: APPROVED   rel_err = 2.99e-08   (worst at l,m,l',m' = 2,0,3,0)
+    EE: APPROVED   rel_err = 3.56e-08   (worst at l,m,l',m' = 2,0,3,0)
+    BB: APPROVED   rel_err = 3.43e-08   (worst at l,m,l',m' = 2,0,3,0)
+    TE: APPROVED   rel_err = 7.82e-08   (worst at l,m,l',m' = 5,0,2,0)
+    EB: APPROVED   rel_err = 5.65e-07   (worst at l,m,l',m' = 4,0,2,-2)
+    TB: APPROVED   rel_err = 1.00e-06   (worst at l,m,l',m' = 2,-1,3,0)
+  Test 4: diagonal C_l vs covering space (CAMB), l >= 10
+    TT: APPROVED   max_rel_dev = 3.03e-04   (worst at l = 10)
+    EE: APPROVED   max_rel_dev = 1.05e-02   (worst at l = 12)
+    BB: APPROVED   max_rel_dev = 1.06e-02   (worst at l = 15)
+    TE: APPROVED   max_rel_dev = 1.95e-04   (worst at l = 11)
+    EB: APPROVED   max_rel_dev = 2.42e-10   (worst at l = 10)
+    TB: APPROVED   max_rel_dev = 9.91e-10   (worst at l = 11)
+  OVERALL: APPROVED
+
+fix_modes_c_lmlpmp_tilted_E9_LA0.66_LAy0.0_Ly1.4_L2x0.7_L2z1_x=-0.1_0.34_0.0_lmax60.npy
+  l_max = 15
+  Test 1: C_{l m, l' -m'} = (-1)^{m+m'} C*_{l -m, l' m'}   (m'<0)
+    TT: APPROVED   rel_err = 7.51e-09   (worst at l,m,l',m' = 5,0,4,-2)
+    EE: APPROVED   rel_err = 9.59e-09   (worst at l,m,l',m' = 4,0,3,-3)
+    BB: APPROVED   rel_err = 1.47e-08   (worst at l,m,l',m' = 3,0,2,-2)
+    TE: APPROVED   rel_err = 4.37e-08   (worst at l,m,l',m' = 4,0,3,-3)
+    EB: APPROVED   rel_err = 7.72e-08   (worst at l,m,l',m' = 6,0,4,-2)
+    TB: APPROVED   rel_err = 4.00e-07   (worst at l,m,l',m' = 5,0,3,-1)
+  Test 2: C^{XX}_{l m, l' m'} = C^{XX*}_{l' m', l m}       (auto only)
+    TT: APPROVED   rel_err = 1.92e-09   (worst at l,m,l',m' = 3,-3,3,0)
+    EE: APPROVED   rel_err = 2.50e-09   (worst at l,m,l',m' = 3,-3,3,0)
+    BB: APPROVED   rel_err = 2.39e-09   (worst at l,m,l',m' = 3,-3,3,0)
+  Test 3: C_{l -m, l' -m'} = (-1)^{m+m'} C*_{l m, l' m'}
+    TT: APPROVED   rel_err = 2.24e-08   (worst at l,m,l',m' = 2,0,3,0)
+    EE: APPROVED   rel_err = 1.12e-08   (worst at l,m,l',m' = 3,0,4,0)
+    BB: APPROVED   rel_err = 1.47e-08   (worst at l,m,l',m' = 2,-2,3,0)
+    TE: APPROVED   rel_err = 5.82e-08   (worst at l,m,l',m' = 2,0,3,0)
+    EB: APPROVED   rel_err = 3.38e-07   (worst at l,m,l',m' = 2,-2,6,0)
+    TB: APPROVED   rel_err = 9.77e-07   (worst at l,m,l',m' = 2,-1,2,0)
+  Test 4: diagonal C_l vs covering space (CAMB), l >= 10
+    TT: APPROVED   max_rel_dev = 1.17e-02   (worst at l = 11)
+    EE: APPROVED   max_rel_dev = 1.14e-02   (worst at l = 12)
+    BB: APPROVED   max_rel_dev = 1.20e-02   (worst at l = 12)
+    TE: APPROVED   max_rel_dev = 2.07e-03   (worst at l = 15)
+    EB: APPROVED   max_rel_dev = 2.39e-10   (worst at l = 10)
+    TB: APPROVED   max_rel_dev = 9.99e-10   (worst at l = 10)
+  OVERALL: APPROVED
+
+fix_modes_c_lmlpmp_tilted_E9_LA0.73_LAy0.0_Ly1.4_L2x0.7_L2z1_x=-0.1_0.34_0.0_lmax60.npy
+  l_max = 15
+  Test 1: C_{l m, l' -m'} = (-1)^{m+m'} C*_{l -m, l' m'}   (m'<0)
+    TT: APPROVED   rel_err = 5.51e-09   (worst at l,m,l',m' = 5,0,4,-1)
+    EE: APPROVED   rel_err = 6.34e-09   (worst at l,m,l',m' = 5,0,4,-4)
+    BB: APPROVED   rel_err = 1.34e-08   (worst at l,m,l',m' = 3,0,2,-1)
+    TE: APPROVED   rel_err = 2.24e-08   (worst at l,m,l',m' = 7,0,2,-2)
+    EB: APPROVED   rel_err = 2.59e-07   (worst at l,m,l',m' = 4,0,2,-1)
+    TB: APPROVED   rel_err = 3.20e-07   (worst at l,m,l',m' = 4,0,2,-1)
+  Test 2: C^{XX}_{l m, l' m'} = C^{XX*}_{l' m', l m}       (auto only)
+    TT: APPROVED   rel_err = 2.66e-09   (worst at l,m,l',m' = 2,-2,2,1)
+    EE: APPROVED   rel_err = 2.59e-09   (worst at l,m,l',m' = 2,-2,2,1)
+    BB: APPROVED   rel_err = 1.68e-09   (worst at l,m,l',m' = 3,-3,3,1)
+  Test 3: C_{l -m, l' -m'} = (-1)^{m+m'} C*_{l m, l' m'}
+    TT: APPROVED   rel_err = 5.96e-08   (worst at l,m,l',m' = 2,0,3,0)
+    EE: APPROVED   rel_err = 1.61e-08   (worst at l,m,l',m' = 2,0,3,0)
+    BB: APPROVED   rel_err = 1.34e-08   (worst at l,m,l',m' = 2,-1,3,0)
+    TE: APPROVED   rel_err = 1.20e-07   (worst at l,m,l',m' = 2,0,3,0)
+    EB: APPROVED   rel_err = 3.67e-07   (worst at l,m,l',m' = 2,-1,4,0)
+    TB: APPROVED   rel_err = 8.69e-07   (worst at l,m,l',m' = 3,-1,3,0)
+  Test 4: diagonal C_l vs covering space (CAMB), l >= 10
+    TT: APPROVED   max_rel_dev = 5.88e-03   (worst at l = 12)
+    EE: APPROVED   max_rel_dev = 1.17e-02   (worst at l = 12)
+    BB: APPROVED   max_rel_dev = 1.23e-02   (worst at l = 12)
+    TE: APPROVED   max_rel_dev = 5.86e-04   (worst at l = 12)
+    EB: APPROVED   max_rel_dev = 1.55e-10   (worst at l = 10)
+    TB: APPROVED   max_rel_dev = 7.96e-10   (worst at l = 10)
+  OVERALL: APPROVED
+
+fix_modes_c_lmlpmp_tilted_E9_LA0.80_LAy0.0_Ly1.4_L2x0.7_L2z1_x=-0.1_0.34_0.0_lmax60.npy
+  l_max = 15
+  Test 1: C_{l m, l' -m'} = (-1)^{m+m'} C*_{l -m, l' m'}   (m'<0)
+    TT: APPROVED   rel_err = 7.45e-09   (worst at l,m,l',m' = 3,0,2,-2)
+    EE: APPROVED   rel_err = 5.22e-09   (worst at l,m,l',m' = 3,0,2,-1)
+    BB: APPROVED   rel_err = 1.24e-08   (worst at l,m,l',m' = 3,0,2,-1)
+    TE: APPROVED   rel_err = 3.13e-08   (worst at l,m,l',m' = 6,0,3,-1)
+    EB: APPROVED   rel_err = 4.68e-07   (worst at l,m,l',m' = 4,0,2,-1)
+    TB: APPROVED   rel_err = 6.02e-07   (worst at l,m,l',m' = 4,0,2,-1)
+  Test 2: C^{XX}_{l m, l' m'} = C^{XX*}_{l' m', l m}       (auto only)
+    TT: APPROVED   rel_err = 1.35e-09   (worst at l,m,l',m' = 2,-1,2,0)
+    EE: APPROVED   rel_err = 1.38e-09   (worst at l,m,l',m' = 3,-3,3,1)
+    BB: APPROVED   rel_err = 1.38e-09   (worst at l,m,l',m' = 2,-1,2,0)
+  Test 3: C_{l -m, l' -m'} = (-1)^{m+m'} C*_{l m, l' m'}
+    TT: APPROVED   rel_err = 3.56e-08   (worst at l,m,l',m' = 2,0,3,0)
+    EE: APPROVED   rel_err = 2.42e-08   (worst at l,m,l',m' = 2,0,3,0)
+    BB: APPROVED   rel_err = 2.67e-08   (worst at l,m,l',m' = 2,0,3,0)
+    TE: APPROVED   rel_err = 8.07e-08   (worst at l,m,l',m' = 2,0,3,0)
+    EB: APPROVED   rel_err = 4.68e-07   (worst at l,m,l',m' = 4,0,2,-1)
+    TB: APPROVED   rel_err = 1.19e-06   (worst at l,m,l',m' = 3,-1,3,0)
+  Test 4: diagonal C_l vs covering space (CAMB), l >= 10
+    TT: APPROVED   max_rel_dev = 2.78e-03   (worst at l = 13)
+    EE: APPROVED   max_rel_dev = 1.10e-02   (worst at l = 12)
+    BB: APPROVED   max_rel_dev = 1.13e-02   (worst at l = 14)
+    TE: APPROVED   max_rel_dev = 4.50e-04   (worst at l = 10)
+    EB: APPROVED   max_rel_dev = 1.62e-10   (worst at l = 10)
+    TB: APPROVED   max_rel_dev = 9.07e-10   (worst at l = 10)
+  OVERALL: APPROVED
+
+fix_modes_c_lmlpmp_tilted_E9_LA0.88_LAy0.0_Ly1.4_L2x0.7_L2z1_x=-0.1_0.34_0.0_lmax60.npy
+  l_max = 15
+  Test 1: C_{l m, l' -m'} = (-1)^{m+m'} C*_{l -m, l' m'}   (m'<0)
+    TT: APPROVED   rel_err = 9.06e-09   (worst at l,m,l',m' = 6,0,5,-1)
+    EE: APPROVED   rel_err = 6.63e-09   (worst at l,m,l',m' = 5,0,4,-4)
+    BB: APPROVED   rel_err = 4.56e-09   (worst at l,m,l',m' = 3,0,2,-1)
+    TE: APPROVED   rel_err = 3.38e-08   (worst at l,m,l',m' = 7,0,4,-1)
+    EB: APPROVED   rel_err = 1.80e-07   (worst at l,m,l',m' = 7,0,3,-2)
+    TB: APPROVED   rel_err = 7.47e-07   (worst at l,m,l',m' = 5,0,3,-3)
+  Test 2: C^{XX}_{l m, l' m'} = C^{XX*}_{l' m', l m}       (auto only)
+    TT: APPROVED   rel_err = 1.97e-09   (worst at l,m,l',m' = 2,-1,2,0)
+    EE: APPROVED   rel_err = 1.65e-09   (worst at l,m,l',m' = 3,-1,3,0)
+    BB: APPROVED   rel_err = 2.08e-09   (worst at l,m,l',m' = 2,-2,2,1)
+  Test 3: C_{l -m, l' -m'} = (-1)^{m+m'} C*_{l m, l' m'}
+    TT: APPROVED   rel_err = 2.43e-08   (worst at l,m,l',m' = 2,0,3,0)
+    EE: APPROVED   rel_err = 1.26e-08   (worst at l,m,l',m' = 4,0,5,0)
+    BB: APPROVED   rel_err = 1.56e-08   (worst at l,m,l',m' = 2,0,3,0)
+    TE: APPROVED   rel_err = 3.38e-08   (worst at l,m,l',m' = 7,0,4,-1)
+    EB: APPROVED   rel_err = 6.52e-07   (worst at l,m,l',m' = 3,-2,5,0)
+    TB: APPROVED   rel_err = 8.56e-07   (worst at l,m,l',m' = 4,-3,4,0)
+  Test 4: diagonal C_l vs covering space (CAMB), l >= 10
+    TT: APPROVED   max_rel_dev = 2.20e-03   (worst at l = 10)
+    EE: APPROVED   max_rel_dev = 1.07e-02   (worst at l = 12)
+    BB: APPROVED   max_rel_dev = 1.09e-02   (worst at l = 14)
+    TE: APPROVED   max_rel_dev = 7.73e-04   (worst at l = 10)
+    EB: APPROVED   max_rel_dev = 1.21e-10   (worst at l = 11)
+    TB: APPROVED   max_rel_dev = 3.59e-10   (worst at l = 11)
+  OVERALL: APPROVED
+
+fix_modes_c_lmlpmp_tilted_E9_LA0.95_LAy0.0_Ly1.4_L2x0.7_L2z1_x=-0.1_0.34_0.0_lmax60.npy
+  l_max = 15
+  Test 1: C_{l m, l' -m'} = (-1)^{m+m'} C*_{l -m, l' m'}   (m'<0)
+    TT: APPROVED   rel_err = 8.98e-09   (worst at l,m,l',m' = 4,0,3,-3)
+    EE: APPROVED   rel_err = 4.46e-09   (worst at l,m,l',m' = 5,0,4,-1)
+    BB: APPROVED   rel_err = 7.77e-09   (worst at l,m,l',m' = 3,0,2,-1)
+    TE: APPROVED   rel_err = 5.87e-08   (worst at l,m,l',m' = 6,0,3,-3)
+    EB: APPROVED   rel_err = 5.34e-07   (worst at l,m,l',m' = 5,0,3,-2)
+    TB: APPROVED   rel_err = 1.50e-06   (worst at l,m,l',m' = 5,0,3,-2)
+  Test 2: C^{XX}_{l m, l' m'} = C^{XX*}_{l' m', l m}       (auto only)
+    TT: APPROVED   rel_err = 2.39e-09   (worst at l,m,l',m' = 2,-2,2,1)
+    EE: APPROVED   rel_err = 1.31e-09   (worst at l,m,l',m' = 5,-4,5,3)
+    BB: APPROVED   rel_err = 2.29e-09   (worst at l,m,l',m' = 3,-1,3,0)
+  Test 3: C_{l -m, l' -m'} = (-1)^{m+m'} C*_{l m, l' m'}
+    TT: APPROVED   rel_err = 3.15e-08   (worst at l,m,l',m' = 2,0,3,0)
+    EE: APPROVED   rel_err = 6.60e-09   (worst at l,m,l',m' = 3,0,4,0)
+    BB: APPROVED   rel_err = 3.35e-08   (worst at l,m,l',m' = 2,0,3,0)
+    TE: APPROVED   rel_err = 5.87e-08   (worst at l,m,l',m' = 6,0,3,-3)
+    EB: APPROVED   rel_err = 5.34e-07   (worst at l,m,l',m' = 5,0,3,-2)
+    TB: APPROVED   rel_err = 1.50e-06   (worst at l,m,l',m' = 5,0,3,-2)
+  Test 4: diagonal C_l vs covering space (CAMB), l >= 10
+    TT: APPROVED   max_rel_dev = 1.72e-03   (worst at l = 10)
+    EE: APPROVED   max_rel_dev = 1.06e-02   (worst at l = 12)
+    BB: APPROVED   max_rel_dev = 1.07e-02   (worst at l = 14)
+    TE: APPROVED   max_rel_dev = 6.98e-04   (worst at l = 10)
+    EB: APPROVED   max_rel_dev = 1.29e-10   (worst at l = 11)
+    TB: APPROVED   max_rel_dev = 4.00e-10   (worst at l = 10)
+  OVERALL: APPROVED
+
+fix_modes_c_lmlpmp_untilted_E10_LA0.90_LAy0.0_LBx0.7_LBz1_LCy1.4_x=0_0_0_lmax15.npy
+  l_max = 15
+  Test 1: C_{l m, l' -m'} = (-1)^{m+m'} C*_{l -m, l' m'}   (m'<0)
+    TT: APPROVED   rel_err = 9.33e-09   (worst at l,m,l',m' = 3,0,2,-2)
+    EE: APPROVED   rel_err = 6.08e-09   (worst at l,m,l',m' = 3,0,2,-2)
+    BB: APPROVED   rel_err = 6.01e-09   (worst at l,m,l',m' = 4,0,3,-2)
+    TE: APPROVED   rel_err = 2.89e-08   (worst at l,m,l',m' = 5,0,3,-3)
+    EB: APPROVED   rel_err = 1.96e-07   (worst at l,m,l',m' = 4,0,2,-2)
+    TB: APPROVED   rel_err = 6.22e-07   (worst at l,m,l',m' = 3,0,2,-1)
+  Test 2: C^{XX}_{l m, l' m'} = C^{XX*}_{l' m', l m}       (auto only)
+    TT: APPROVED   rel_err = 1.26e-08   (worst at l,m,l',m' = 2,-1,2,0)
+    EE: APPROVED   rel_err = 9.27e-09   (worst at l,m,l',m' = 2,-2,2,1)
+    BB: APPROVED   rel_err = 1.12e-08   (worst at l,m,l',m' = 3,-2,3,1)
+  Test 3: C_{l -m, l' -m'} = (-1)^{m+m'} C*_{l m, l' m'}
+    TT: APPROVED   rel_err = 2.55e-08   (worst at l,m,l',m' = 3,0,4,0)
+    EE: APPROVED   rel_err = 1.59e-08   (worst at l,m,l',m' = 3,0,4,0)
+    BB: APPROVED   rel_err = 2.35e-08   (worst at l,m,l',m' = 2,0,3,0)
+    TE: APPROVED   rel_err = 6.42e-08   (worst at l,m,l',m' = 5,0,2,0)
+    EB: APPROVED   rel_err = 3.95e-07   (worst at l,m,l',m' = 2,-1,3,0)
+    TB: APPROVED   rel_err = 6.22e-07   (worst at l,m,l',m' = 3,0,2,-1)
+  Test 4: diagonal C_l vs covering space (CAMB), l >= 10
+    TT: APPROVED   max_rel_dev = 1.12e-02   (worst at l = 10)
+    EE: APPROVED   max_rel_dev = 1.11e-02   (worst at l = 15)
+    BB: APPROVED   max_rel_dev = 1.12e-02   (worst at l = 12)
+    TE: APPROVED   max_rel_dev = 1.91e-03   (worst at l = 11)
+    EB: APPROVED   max_rel_dev = 3.42e-10   (worst at l = 11)
+    TB: APPROVED   max_rel_dev = 1.36e-09   (worst at l = 12)
+  OVERALL: APPROVED
+
+fix_modes_c_lmlpmp_untilted_E10_LA1.00_LAy0.0_LBx0.7_LBz1_LCy1.4_x=0_0_0_lmax15.npy
+  l_max = 15
+  Test 1: C_{l m, l' -m'} = (-1)^{m+m'} C*_{l -m, l' m'}   (m'<0)
+    TT: APPROVED   rel_err = 1.71e-08   (worst at l,m,l',m' = 3,0,2,-2)
+    EE: APPROVED   rel_err = 9.53e-09   (worst at l,m,l',m' = 3,0,2,-2)
+    BB: APPROVED   rel_err = 3.98e-09   (worst at l,m,l',m' = 5,0,3,-3)
+    TE: APPROVED   rel_err = 3.36e-08   (worst at l,m,l',m' = 5,0,2,-2)
+    EB: APPROVED   rel_err = 5.19e-07   (worst at l,m,l',m' = 4,0,2,-2)
+    TB: APPROVED   rel_err = 1.07e-06   (worst at l,m,l',m' = 4,0,2,-2)
+  Test 2: C^{XX}_{l m, l' m'} = C^{XX*}_{l' m', l m}       (auto only)
+    TT: APPROVED   rel_err = 7.98e-09   (worst at l,m,l',m' = 2,-2,2,1)
+    EE: APPROVED   rel_err = 2.80e-09   (worst at l,m,l',m' = 3,-1,3,0)
+    BB: APPROVED   rel_err = 4.80e-09   (worst at l,m,l',m' = 3,-3,3,0)
+  Test 3: C_{l -m, l' -m'} = (-1)^{m+m'} C*_{l m, l' m'}
+    TT: APPROVED   rel_err = 2.03e-08   (worst at l,m,l',m' = 2,0,3,0)
+    EE: APPROVED   rel_err = 2.44e-08   (worst at l,m,l',m' = 2,0,3,0)
+    BB: APPROVED   rel_err = 2.27e-08   (worst at l,m,l',m' = 3,0,4,0)
+    TE: APPROVED   rel_err = 7.47e-08   (worst at l,m,l',m' = 7,0,4,0)
+    EB: APPROVED   rel_err = 5.19e-07   (worst at l,m,l',m' = 4,0,2,-2)
+    TB: APPROVED   rel_err = 1.07e-06   (worst at l,m,l',m' = 4,0,2,-2)
+  Test 4: diagonal C_l vs covering space (CAMB), l >= 10
+    TT: APPROVED   max_rel_dev = 2.80e-03   (worst at l = 10)
+    EE: APPROVED   max_rel_dev = 1.14e-02   (worst at l = 14)
+    BB: APPROVED   max_rel_dev = 1.17e-02   (worst at l = 14)
+    TE: APPROVED   max_rel_dev = 8.15e-04   (worst at l = 10)
+    EB: APPROVED   max_rel_dev = 3.96e-10   (worst at l = 12)
+    TB: APPROVED   max_rel_dev = 1.94e-09   (worst at l = 10)
+  OVERALL: APPROVED
+
+fix_modes_c_lmlpmp_untilted_E10_LA1.10_LAy0.0_LBx0.7_LBz1_LCy1.4_x=0_0_0_lmax15.npy
+  l_max = 15
+  Test 1: C_{l m, l' -m'} = (-1)^{m+m'} C*_{l -m, l' m'}   (m'<0)
+    TT: APPROVED   rel_err = 1.29e-08   (worst at l,m,l',m' = 3,0,2,-2)
+    EE: APPROVED   rel_err = 6.60e-09   (worst at l,m,l',m' = 3,0,2,-2)
+    BB: APPROVED   rel_err = 1.14e-08   (worst at l,m,l',m' = 3,0,2,-2)
+    TE: APPROVED   rel_err = 2.39e-08   (worst at l,m,l',m' = 7,0,4,-4)
+    EB: APPROVED   rel_err = 4.31e-07   (worst at l,m,l',m' = 4,0,3,-1)
+    TB: APPROVED   rel_err = 1.61e-06   (worst at l,m,l',m' = 4,0,2,-2)
+  Test 2: C^{XX}_{l m, l' m'} = C^{XX*}_{l' m', l m}       (auto only)
+    TT: APPROVED   rel_err = 1.03e-08   (worst at l,m,l',m' = 2,-2,2,1)
+    EE: APPROVED   rel_err = 4.71e-09   (worst at l,m,l',m' = 3,-3,3,2)
+    BB: APPROVED   rel_err = 3.94e-09   (worst at l,m,l',m' = 3,-2,3,1)
+  Test 3: C_{l -m, l' -m'} = (-1)^{m+m'} C*_{l m, l' m'}
+    TT: APPROVED   rel_err = 4.35e-08   (worst at l,m,l',m' = 2,0,3,0)
+    EE: APPROVED   rel_err = 2.26e-08   (worst at l,m,l',m' = 2,0,3,0)
+    BB: APPROVED   rel_err = 2.66e-08   (worst at l,m,l',m' = 2,0,3,0)
+    TE: APPROVED   rel_err = 6.78e-08   (worst at l,m,l',m' = 2,0,3,0)
+    EB: APPROVED   rel_err = 1.08e-06   (worst at l,m,l',m' = 2,-1,3,0)
+    TB: APPROVED   rel_err = 2.64e-06   (worst at l,m,l',m' = 2,-2,2,0)
+  Test 4: diagonal C_l vs covering space (CAMB), l >= 10
+    TT: APPROVED   max_rel_dev = 5.41e-04   (worst at l = 11)
+    EE: APPROVED   max_rel_dev = 1.05e-02   (worst at l = 12)
+    BB: APPROVED   max_rel_dev = 1.06e-02   (worst at l = 15)
+    TE: APPROVED   max_rel_dev = 3.75e-04   (worst at l = 10)
+    EB: APPROVED   max_rel_dev = 4.98e-10   (worst at l = 10)
+    TB: APPROVED   max_rel_dev = 2.55e-09   (worst at l = 10)
+  OVERALL: APPROVED
+
+fix_modes_c_lmlpmp_untilted_E10_LA1.20_LAy0.0_LBx0.7_LBz1_LCy1.4_x=0_0_0_lmax15.npy
+  l_max = 15
+  Test 1: C_{l m, l' -m'} = (-1)^{m+m'} C*_{l -m, l' m'}   (m'<0)
+    TT: APPROVED   rel_err = 9.58e-09   (worst at l,m,l',m' = 3,0,2,-2)
+    EE: APPROVED   rel_err = 6.28e-09   (worst at l,m,l',m' = 3,0,2,-2)
+    BB: APPROVED   rel_err = 1.09e-08   (worst at l,m,l',m' = 3,0,2,-2)
+    TE: APPROVED   rel_err = 3.86e-08   (worst at l,m,l',m' = 5,0,2,-2)
+    EB: APPROVED   rel_err = 1.40e-06   (worst at l,m,l',m' = 3,0,2,-1)
+    TB: APPROVED   rel_err = 2.12e-06   (worst at l,m,l',m' = 4,0,2,-2)
+  Test 2: C^{XX}_{l m, l' m'} = C^{XX*}_{l' m', l m}       (auto only)
+    TT: APPROVED   rel_err = 7.24e-09   (worst at l,m,l',m' = 4,-4,4,1)
+    EE: APPROVED   rel_err = 5.49e-09   (worst at l,m,l',m' = 4,-1,4,0)
+    BB: APPROVED   rel_err = 3.97e-09   (worst at l,m,l',m' = 4,-3,4,0)
+  Test 3: C_{l -m, l' -m'} = (-1)^{m+m'} C*_{l m, l' m'}
+    TT: APPROVED   rel_err = 1.31e-08   (worst at l,m,l',m' = 3,0,4,0)
+    EE: APPROVED   rel_err = 1.63e-08   (worst at l,m,l',m' = 2,0,3,0)
+    BB: APPROVED   rel_err = 1.18e-08   (worst at l,m,l',m' = 4,0,5,0)
+    TE: APPROVED   rel_err = 4.77e-08   (worst at l,m,l',m' = 5,0,2,0)
+    EB: APPROVED   rel_err = 1.60e-06   (worst at l,m,l',m' = 4,-2,4,0)
+    TB: APPROVED   rel_err = 2.12e-06   (worst at l,m,l',m' = 4,0,2,-2)
+  Test 4: diagonal C_l vs covering space (CAMB), l >= 10
+    TT: APPROVED   max_rel_dev = 2.28e-04   (worst at l = 11)
+    EE: APPROVED   max_rel_dev = 1.05e-02   (worst at l = 12)
+    BB: APPROVED   max_rel_dev = 1.06e-02   (worst at l = 15)
+    TE: APPROVED   max_rel_dev = 2.32e-04   (worst at l = 10)
+    EB: APPROVED   max_rel_dev = 5.21e-10   (worst at l = 10)
+    TB: APPROVED   max_rel_dev = 2.25e-09   (worst at l = 11)
+  OVERALL: APPROVED
+
+fix_modes_c_lmlpmp_untilted_E10_LA1.30_LAy0.0_LBx0.7_LBz1_LCy1.4_x=0_0_0_lmax15.npy
+  l_max = 15
+  Test 1: C_{l m, l' -m'} = (-1)^{m+m'} C*_{l -m, l' m'}   (m'<0)
+    TT: APPROVED   rel_err = 9.08e-09   (worst at l,m,l',m' = 3,0,2,-2)
+    EE: APPROVED   rel_err = 4.27e-09   (worst at l,m,l',m' = 3,0,2,-2)
+    BB: APPROVED   rel_err = 4.63e-09   (worst at l,m,l',m' = 4,0,2,-1)
+    TE: APPROVED   rel_err = 3.62e-08   (worst at l,m,l',m' = 3,0,2,-2)
+    EB: APPROVED   rel_err = 1.44e-06   (worst at l,m,l',m' = 4,0,2,-2)
+    TB: APPROVED   rel_err = 1.82e-06   (worst at l,m,l',m' = 4,0,2,-2)
+  Test 2: C^{XX}_{l m, l' m'} = C^{XX*}_{l' m', l m}       (auto only)
+    TT: APPROVED   rel_err = 2.69e-09   (worst at l,m,l',m' = 6,-4,6,3)
+    EE: APPROVED   rel_err = 2.80e-09   (worst at l,m,l',m' = 4,-4,4,3)
+    BB: APPROVED   rel_err = 1.23e-08   (worst at l,m,l',m' = 2,-2,2,1)
+  Test 3: C_{l -m, l' -m'} = (-1)^{m+m'} C*_{l m, l' m'}
+    TT: APPROVED   rel_err = 3.22e-08   (worst at l,m,l',m' = 2,0,3,0)
+    EE: APPROVED   rel_err = 7.22e-09   (worst at l,m,l',m' = 5,0,6,0)
+    BB: APPROVED   rel_err = 1.83e-08   (worst at l,m,l',m' = 2,0,3,0)
+    TE: APPROVED   rel_err = 7.37e-08   (worst at l,m,l',m' = 2,0,3,0)
+    EB: APPROVED   rel_err = 1.75e-06   (worst at l,m,l',m' = 2,-2,2,0)
+    TB: APPROVED   rel_err = 2.12e-06   (worst at l,m,l',m' = 2,-1,3,0)
+  Test 4: diagonal C_l vs covering space (CAMB), l >= 10
+    TT: APPROVED   max_rel_dev = 1.87e-04   (worst at l = 11)
+    EE: APPROVED   max_rel_dev = 1.05e-02   (worst at l = 12)
+    BB: APPROVED   max_rel_dev = 1.06e-02   (worst at l = 15)
+    TE: APPROVED   max_rel_dev = 1.92e-04   (worst at l = 10)
+    EB: APPROVED   max_rel_dev = 4.16e-10   (worst at l = 12)
+    TB: APPROVED   max_rel_dev = 1.41e-09   (worst at l = 10)
+  OVERALL: APPROVED
+
+fix_modes_c_lmlpmp_untilted_E7_LA0.90_LAy0.0_Ly1.4_L2x0.7_L2z1_x=0_0_0_lmax60.npy
+  l_max = 15
+  Test 1: C_{l m, l' -m'} = (-1)^{m+m'} C*_{l -m, l' m'}   (m'<0)
+    TT: APPROVED   rel_err = 9.68e-09   (worst at l,m,l',m' = 5,0,4,-4)
+    EE: APPROVED   rel_err = 4.33e-09   (worst at l,m,l',m' = 3,0,2,-1)
+    BB: APPROVED   rel_err = 3.92e-09   (worst at l,m,l',m' = 5,0,4,-3)
+    TE: APPROVED   rel_err = 4.16e-08   (worst at l,m,l',m' = 3,0,2,-2)
+    EB: APPROVED   rel_err = 2.03e-07   (worst at l,m,l',m' = 4,0,2,-2)
+    TB: APPROVED   rel_err = 4.42e-07   (worst at l,m,l',m' = 4,0,2,-2)
+  Test 2: C^{XX}_{l m, l' m'} = C^{XX*}_{l' m', l m}       (auto only)
+    TT: APPROVED   rel_err = 1.72e-17   (worst at l,m,l',m' = 2,-2,2,1)
+    EE: APPROVED   rel_err = 7.49e-17   (worst at l,m,l',m' = 2,-2,2,0)
+    BB: APPROVED   rel_err = 9.59e-17   (worst at l,m,l',m' = 2,-2,2,0)
+  Test 3: C_{l -m, l' -m'} = (-1)^{m+m'} C*_{l m, l' m'}
+    TT: APPROVED   rel_err = 3.62e-08   (worst at l,m,l',m' = 2,0,3,0)
+    EE: APPROVED   rel_err = 2.08e-08   (worst at l,m,l',m' = 3,0,4,0)
+    BB: APPROVED   rel_err = 3.92e-09   (worst at l,m,l',m' = 4,-3,5,0)
+    TE: APPROVED   rel_err = 6.93e-08   (worst at l,m,l',m' = 2,0,3,0)
+    EB: APPROVED   rel_err = 3.37e-07   (worst at l,m,l',m' = 2,-2,4,0)
+    TB: APPROVED   rel_err = 5.61e-07   (worst at l,m,l',m' = 3,-2,3,0)
+  Test 4: diagonal C_l vs covering space (CAMB), l >= 10
+    TT: APPROVED   max_rel_dev = 1.31e-02   (worst at l = 10)
+    EE: APPROVED   max_rel_dev = 1.09e-02   (worst at l = 15)
+    BB: APPROVED   max_rel_dev = 1.15e-02   (worst at l = 12)
+    TE: APPROVED   max_rel_dev = 1.62e-03   (worst at l = 13)
+    EB: APPROVED   max_rel_dev = 6.60e-11   (worst at l = 11)
+    TB: APPROVED   max_rel_dev = 2.51e-10   (worst at l = 10)
+  OVERALL: APPROVED
+
+fix_modes_c_lmlpmp_untilted_E7_LA1.00_LAy0.0_Ly1.4_L2x0.7_L2z1_x=0_0_0_lmax60.npy
+  l_max = 15
+  Test 1: C_{l m, l' -m'} = (-1)^{m+m'} C*_{l -m, l' m'}   (m'<0)
+    TT: APPROVED   rel_err = 8.25e-09   (worst at l,m,l',m' = 5,0,2,-2)
+    EE: APPROVED   rel_err = 5.77e-09   (worst at l,m,l',m' = 3,0,2,-2)
+    BB: APPROVED   rel_err = 6.85e-09   (worst at l,m,l',m' = 3,0,2,-2)
+    TE: APPROVED   rel_err = 1.97e-08   (worst at l,m,l',m' = 6,0,3,-1)
+    EB: APPROVED   rel_err = 5.42e-07   (worst at l,m,l',m' = 4,0,2,-1)
+    TB: APPROVED   rel_err = 1.03e-06   (worst at l,m,l',m' = 4,0,2,-2)
+  Test 2: C^{XX}_{l m, l' m'} = C^{XX*}_{l' m', l m}       (auto only)
+    TT: APPROVED   rel_err = 4.61e-17   (worst at l,m,l',m' = 2,-2,2,0)
+    EE: APPROVED   rel_err = 1.35e-16   (worst at l,m,l',m' = 2,-2,2,0)
+    BB: APPROVED   rel_err = 3.77e-17   (worst at l,m,l',m' = 2,-2,2,0)
+  Test 3: C_{l -m, l' -m'} = (-1)^{m+m'} C*_{l m, l' m'}
+    TT: APPROVED   rel_err = 1.11e-08   (worst at l,m,l',m' = 2,0,3,0)
+    EE: APPROVED   rel_err = 1.49e-08   (worst at l,m,l',m' = 2,0,3,0)
+    BB: APPROVED   rel_err = 1.21e-08   (worst at l,m,l',m' = 3,0,4,0)
+    TE: APPROVED   rel_err = 8.86e-08   (worst at l,m,l',m' = 5,0,2,0)
+    EB: APPROVED   rel_err = 1.82e-06   (worst at l,m,l',m' = 2,-1,2,0)
+    TB: APPROVED   rel_err = 1.79e-06   (worst at l,m,l',m' = 2,-1,2,0)
+  Test 4: diagonal C_l vs covering space (CAMB), l >= 10
+    TT: APPROVED   max_rel_dev = 4.04e-03   (worst at l = 10)
+    EE: APPROVED   max_rel_dev = 1.15e-02   (worst at l = 14)
+    BB: APPROVED   max_rel_dev = 1.18e-02   (worst at l = 14)
+    TE: APPROVED   max_rel_dev = 1.15e-03   (worst at l = 10)
+    EB: APPROVED   max_rel_dev = 6.48e-11   (worst at l = 11)
+    TB: APPROVED   max_rel_dev = 3.48e-10   (worst at l = 11)
+  OVERALL: APPROVED
+
+fix_modes_c_lmlpmp_untilted_E7_LA1.10_LAy0.0_Ly1.4_L2x0.7_L2z1_x=0_0_0_lmax60.npy
+  l_max = 15
+  Test 1: C_{l m, l' -m'} = (-1)^{m+m'} C*_{l -m, l' m'}   (m'<0)
+    TT: APPROVED   rel_err = 7.87e-09   (worst at l,m,l',m' = 4,0,3,-3)
+    EE: APPROVED   rel_err = 3.10e-09   (worst at l,m,l',m' = 3,0,2,-1)
+    BB: APPROVED   rel_err = 6.83e-09   (worst at l,m,l',m' = 4,0,3,-3)
+    TE: APPROVED   rel_err = 2.85e-08   (worst at l,m,l',m' = 6,0,3,-1)
+    EB: APPROVED   rel_err = 4.56e-07   (worst at l,m,l',m' = 4,0,2,-2)
+    TB: APPROVED   rel_err = 1.42e-06   (worst at l,m,l',m' = 5,0,3,-3)
+  Test 2: C^{XX}_{l m, l' m'} = C^{XX*}_{l' m', l m}       (auto only)
+    TT: APPROVED   rel_err = 8.44e-17   (worst at l,m,l',m' = 2,-2,2,0)
+    EE: APPROVED   rel_err = 1.59e-16   (worst at l,m,l',m' = 2,-2,2,0)
+    BB: APPROVED   rel_err = 8.85e-17   (worst at l,m,l',m' = 2,-2,2,0)
+  Test 3: C_{l -m, l' -m'} = (-1)^{m+m'} C*_{l m, l' m'}
+    TT: APPROVED   rel_err = 3.88e-08   (worst at l,m,l',m' = 2,0,3,0)
+    EE: APPROVED   rel_err = 2.01e-08   (worst at l,m,l',m' = 2,0,3,0)
+    BB: APPROVED   rel_err = 6.83e-09   (worst at l,m,l',m' = 3,-3,4,0)
+    TE: APPROVED   rel_err = 1.05e-07   (worst at l,m,l',m' = 5,0,2,0)
+    EB: APPROVED   rel_err = 7.61e-07   (worst at l,m,l',m' = 3,-1,5,0)
+    TB: APPROVED   rel_err = 1.42e-06   (worst at l,m,l',m' = 5,0,3,-3)
+  Test 4: diagonal C_l vs covering space (CAMB), l >= 10
+    TT: APPROVED   max_rel_dev = 1.19e-03   (worst at l = 10)
+    EE: APPROVED   max_rel_dev = 1.05e-02   (worst at l = 12)
+    BB: APPROVED   max_rel_dev = 1.06e-02   (worst at l = 14)
+    TE: APPROVED   max_rel_dev = 5.93e-04   (worst at l = 10)
+    EB: APPROVED   max_rel_dev = 1.23e-10   (worst at l = 10)
+    TB: APPROVED   max_rel_dev = 6.72e-10   (worst at l = 10)
+  OVERALL: APPROVED
+
+fix_modes_c_lmlpmp_untilted_E7_LA1.20_LAy0.0_Ly1.4_L2x0.7_L2z1_x=0_0_0_lmax60.npy
+  l_max = 15
+  Test 1: C_{l m, l' -m'} = (-1)^{m+m'} C*_{l -m, l' m'}   (m'<0)
+    TT: APPROVED   rel_err = 1.09e-08   (worst at l,m,l',m' = 4,0,3,-3)
+    EE: APPROVED   rel_err = 8.06e-09   (worst at l,m,l',m' = 4,0,3,-3)
+    BB: APPROVED   rel_err = 5.31e-09   (worst at l,m,l',m' = 4,0,3,-3)
+    TE: APPROVED   rel_err = 2.66e-08   (worst at l,m,l',m' = 6,0,3,-1)
+    EB: APPROVED   rel_err = 9.91e-07   (worst at l,m,l',m' = 5,0,3,-2)
+    TB: APPROVED   rel_err = 1.51e-06   (worst at l,m,l',m' = 4,0,2,-2)
+  Test 2: C^{XX}_{l m, l' m'} = C^{XX*}_{l' m', l m}       (auto only)
+    TT: APPROVED   rel_err = 4.52e-17   (worst at l,m,l',m' = 2,-2,2,0)
+    EE: APPROVED   rel_err = 1.64e-16   (worst at l,m,l',m' = 2,-2,2,0)
+    BB: APPROVED   rel_err = 1.16e-16   (worst at l,m,l',m' = 2,-2,2,0)
+  Test 3: C_{l -m, l' -m'} = (-1)^{m+m'} C*_{l m, l' m'}
+    TT: APPROVED   rel_err = 2.21e-08   (worst at l,m,l',m' = 2,0,3,0)
+    EE: APPROVED   rel_err = 1.83e-08   (worst at l,m,l',m' = 2,0,3,0)
+    BB: APPROVED   rel_err = 1.58e-08   (worst at l,m,l',m' = 3,0,4,0)
+    TE: APPROVED   rel_err = 5.16e-08   (worst at l,m,l',m' = 5,0,2,0)
+    EB: APPROVED   rel_err = 3.62e-06   (worst at l,m,l',m' = 2,-1,4,0)
+    TB: APPROVED   rel_err = 2.02e-06   (worst at l,m,l',m' = 4,-3,4,0)
+  Test 4: diagonal C_l vs covering space (CAMB), l >= 10
+    TT: APPROVED   max_rel_dev = 5.28e-04   (worst at l = 11)
+    EE: APPROVED   max_rel_dev = 1.05e-02   (worst at l = 12)
+    BB: APPROVED   max_rel_dev = 1.06e-02   (worst at l = 15)
+    TE: APPROVED   max_rel_dev = 3.56e-04   (worst at l = 10)
+    EB: APPROVED   max_rel_dev = 5.30e-11   (worst at l = 15)
+    TB: APPROVED   max_rel_dev = 1.49e-10   (worst at l = 12)
+  OVERALL: APPROVED
+
+fix_modes_c_lmlpmp_untilted_E7_LA1.30_LAy0.0_Ly1.4_L2x0.7_L2z1_x=0_0_0_lmax60.npy
+  l_max = 15
+  Test 1: C_{l m, l' -m'} = (-1)^{m+m'} C*_{l -m, l' m'}   (m'<0)
+    TT: APPROVED   rel_err = 5.71e-09   (worst at l,m,l',m' = 4,0,3,-1)
+    EE: APPROVED   rel_err = 4.16e-09   (worst at l,m,l',m' = 5,0,4,-1)
+    BB: APPROVED   rel_err = 1.33e-08   (worst at l,m,l',m' = 3,0,2,-1)
+    TE: APPROVED   rel_err = 3.01e-08   (worst at l,m,l',m' = 3,0,2,-2)
+    EB: APPROVED   rel_err = 1.08e-06   (worst at l,m,l',m' = 5,0,3,-1)
+    TB: APPROVED   rel_err = 1.76e-06   (worst at l,m,l',m' = 5,0,3,-1)
+  Test 2: C^{XX}_{l m, l' m'} = C^{XX*}_{l' m', l m}       (auto only)
+    TT: APPROVED   rel_err = 2.24e-17   (worst at l,m,l',m' = 4,-3,4,1)
+    EE: APPROVED   rel_err = 7.52e-17   (worst at l,m,l',m' = 2,-2,2,0)
+    BB: APPROVED   rel_err = 1.41e-16   (worst at l,m,l',m' = 2,-2,2,0)
+  Test 3: C_{l -m, l' -m'} = (-1)^{m+m'} C*_{l m, l' m'}
+    TT: APPROVED   rel_err = 2.09e-08   (worst at l,m,l',m' = 3,0,4,0)
+    EE: APPROVED   rel_err = 1.53e-08   (worst at l,m,l',m' = 3,0,4,0)
+    BB: APPROVED   rel_err = 1.66e-08   (worst at l,m,l',m' = 2,0,3,0)
+    TE: APPROVED   rel_err = 8.92e-08   (worst at l,m,l',m' = 5,0,2,0)
+    EB: APPROVED   rel_err = 2.69e-06   (worst at l,m,l',m' = 2,-1,2,0)
+    TB: APPROVED   rel_err = 5.06e-06   (worst at l,m,l',m' = 2,-1,2,0)
+  Test 4: diagonal C_l vs covering space (CAMB), l >= 10
+    TT: APPROVED   max_rel_dev = 2.96e-04   (worst at l = 11)
+    EE: APPROVED   max_rel_dev = 1.05e-02   (worst at l = 12)
+    BB: APPROVED   max_rel_dev = 1.06e-02   (worst at l = 15)
+    TE: APPROVED   max_rel_dev = 2.54e-04   (worst at l = 10)
+    EB: APPROVED   max_rel_dev = 6.53e-11   (worst at l = 11)
+    TB: APPROVED   max_rel_dev = 1.44e-10   (worst at l = 15)
+  OVERALL: APPROVED
+
+fix_modes_c_lmlpmp_untilted_E8_LA0.90_LAy0.0_LBx0.7_LBz1_LCy1.4_x=0_0_0_lmax15.npy
+  l_max = 15
+  Test 1: C_{l m, l' -m'} = (-1)^{m+m'} C*_{l -m, l' m'}   (m'<0)
+    TT: APPROVED   rel_err = 9.55e-09   (worst at l,m,l',m' = 5,0,2,-2)
+    EE: APPROVED   rel_err = 2.76e-09   (worst at l,m,l',m' = 5,0,4,-4)
+    BB: APPROVED   rel_err = 3.69e-09   (worst at l,m,l',m' = 5,0,2,-2)
+    TE: APPROVED   rel_err = 1.76e-08   (worst at l,m,l',m' = 7,0,3,-3)
+    EB: APPROVED   rel_err = 2.11e-07   (worst at l,m,l',m' = 3,0,2,-1)
+    TB: APPROVED   rel_err = 4.42e-07   (worst at l,m,l',m' = 3,0,2,-1)
+  Test 2: C^{XX}_{l m, l' m'} = C^{XX*}_{l' m', l m}       (auto only)
+    TT: APPROVED   rel_err = 6.91e-09   (worst at l,m,l',m' = 2,-2,2,1)
+    EE: APPROVED   rel_err = 3.93e-09   (worst at l,m,l',m' = 3,-1,3,0)
+    BB: APPROVED   rel_err = 6.36e-09   (worst at l,m,l',m' = 3,-1,3,0)
+  Test 3: C_{l -m, l' -m'} = (-1)^{m+m'} C*_{l m, l' m'}
+    TT: APPROVED   rel_err = 3.82e-08   (worst at l,m,l',m' = 2,0,3,0)
+    EE: APPROVED   rel_err = 2.39e-08   (worst at l,m,l',m' = 2,0,3,0)
+    BB: APPROVED   rel_err = 2.22e-08   (worst at l,m,l',m' = 3,0,4,0)
+    TE: APPROVED   rel_err = 7.47e-08   (worst at l,m,l',m' = 2,0,3,0)
+    EB: APPROVED   rel_err = 4.91e-07   (worst at l,m,l',m' = 3,-2,5,0)
+    TB: APPROVED   rel_err = 5.54e-07   (worst at l,m,l',m' = 3,-2,3,0)
+  Test 4: diagonal C_l vs covering space (CAMB), l >= 10
+    TT: APPROVED   max_rel_dev = 9.18e-03   (worst at l = 15)
+    EE: APPROVED   max_rel_dev = 1.08e-02   (worst at l = 15)
+    BB: APPROVED   max_rel_dev = 1.21e-02   (worst at l = 10)
+    TE: APPROVED   max_rel_dev = 2.46e-03   (worst at l = 11)
+    EB: APPROVED   max_rel_dev = 2.89e-10   (worst at l = 10)
+    TB: APPROVED   max_rel_dev = 1.56e-09   (worst at l = 10)
+  OVERALL: APPROVED
+
+fix_modes_c_lmlpmp_untilted_E8_LA1.00_LAy0.0_LBx0.7_LBz1_LCy1.4_x=0_0_0_lmax15.npy
+  l_max = 15
+  Test 1: C_{l m, l' -m'} = (-1)^{m+m'} C*_{l -m, l' m'}   (m'<0)
+    TT: APPROVED   rel_err = 5.82e-09   (worst at l,m,l',m' = 3,0,2,-2)
+    EE: APPROVED   rel_err = 2.81e-09   (worst at l,m,l',m' = 4,0,3,-2)
+    BB: APPROVED   rel_err = 1.03e-08   (worst at l,m,l',m' = 3,0,2,-2)
+    TE: APPROVED   rel_err = 1.79e-08   (worst at l,m,l',m' = 7,0,3,-1)
+    EB: APPROVED   rel_err = 5.19e-07   (worst at l,m,l',m' = 3,0,2,-1)
+    TB: APPROVED   rel_err = 9.36e-07   (worst at l,m,l',m' = 3,0,2,-1)
+  Test 2: C^{XX}_{l m, l' m'} = C^{XX*}_{l' m', l m}       (auto only)
+    TT: APPROVED   rel_err = 6.06e-09   (worst at l,m,l',m' = 3,-3,3,0)
+    EE: APPROVED   rel_err = 3.25e-09   (worst at l,m,l',m' = 5,-1,5,0)
+    BB: APPROVED   rel_err = 5.96e-09   (worst at l,m,l',m' = 4,-4,4,1)
+  Test 3: C_{l -m, l' -m'} = (-1)^{m+m'} C*_{l m, l' m'}
+    TT: APPROVED   rel_err = 2.40e-08   (worst at l,m,l',m' = 2,0,3,0)
+    EE: APPROVED   rel_err = 3.57e-08   (worst at l,m,l',m' = 2,0,3,0)
+    BB: APPROVED   rel_err = 1.69e-08   (worst at l,m,l',m' = 3,0,4,0)
+    TE: APPROVED   rel_err = 5.30e-08   (worst at l,m,l',m' = 5,0,2,0)
+    EB: APPROVED   rel_err = 5.19e-07   (worst at l,m,l',m' = 3,0,2,-1)
+    TB: APPROVED   rel_err = 9.36e-07   (worst at l,m,l',m' = 3,0,2,-1)
+  Test 4: diagonal C_l vs covering space (CAMB), l >= 10
+    TT: APPROVED   max_rel_dev = 4.45e-03   (worst at l = 11)
+    EE: APPROVED   max_rel_dev = 1.15e-02   (worst at l = 12)
+    BB: APPROVED   max_rel_dev = 1.17e-02   (worst at l = 14)
+    TE: APPROVED   max_rel_dev = 1.10e-03   (worst at l = 10)
+    EB: APPROVED   max_rel_dev = 3.27e-10   (worst at l = 15)
+    TB: APPROVED   max_rel_dev = 9.34e-10   (worst at l = 10)
+  OVERALL: APPROVED
+
+fix_modes_c_lmlpmp_untilted_E8_LA1.10_LAy0.0_LBx0.7_LBz1_LCy1.4_x=0_0_0_lmax15.npy
+  l_max = 15
+  Test 1: C_{l m, l' -m'} = (-1)^{m+m'} C*_{l -m, l' m'}   (m'<0)
+    TT: APPROVED   rel_err = 7.03e-09   (worst at l,m,l',m' = 3,0,2,-2)
+    EE: APPROVED   rel_err = 3.93e-09   (worst at l,m,l',m' = 3,0,2,-2)
+    BB: APPROVED   rel_err = 7.72e-09   (worst at l,m,l',m' = 3,0,2,-2)
+    TE: APPROVED   rel_err = 1.87e-08   (worst at l,m,l',m' = 9,0,4,-4)
+    EB: APPROVED   rel_err = 6.79e-07   (worst at l,m,l',m' = 3,0,2,-1)
+    TB: APPROVED   rel_err = 1.18e-06   (worst at l,m,l',m' = 4,0,2,-2)
+  Test 2: C^{XX}_{l m, l' m'} = C^{XX*}_{l' m', l m}       (auto only)
+    TT: APPROVED   rel_err = 4.78e-09   (worst at l,m,l',m' = 3,-1,3,0)
+    EE: APPROVED   rel_err = 4.92e-09   (worst at l,m,l',m' = 2,-2,2,1)
+    BB: APPROVED   rel_err = 5.97e-09   (worst at l,m,l',m' = 2,-2,2,1)
+  Test 3: C_{l -m, l' -m'} = (-1)^{m+m'} C*_{l m, l' m'}
+    TT: APPROVED   rel_err = 3.57e-08   (worst at l,m,l',m' = 2,0,3,0)
+    EE: APPROVED   rel_err = 3.10e-08   (worst at l,m,l',m' = 2,0,3,0)
+    BB: APPROVED   rel_err = 8.45e-09   (worst at l,m,l',m' = 3,0,4,0)
+    TE: APPROVED   rel_err = 5.43e-08   (worst at l,m,l',m' = 5,0,2,0)
+    EB: APPROVED   rel_err = 8.46e-07   (worst at l,m,l',m' = 2,-1,3,0)
+    TB: APPROVED   rel_err = 1.18e-06   (worst at l,m,l',m' = 4,0,2,-2)
+  Test 4: diagonal C_l vs covering space (CAMB), l >= 10
+    TT: APPROVED   max_rel_dev = 1.39e-03   (worst at l = 10)
+    EE: APPROVED   max_rel_dev = 1.05e-02   (worst at l = 12)
+    BB: APPROVED   max_rel_dev = 1.06e-02   (worst at l = 14)
+    TE: APPROVED   max_rel_dev = 6.55e-04   (worst at l = 10)
+    EB: APPROVED   max_rel_dev = 1.21e-10   (worst at l = 10)
+    TB: APPROVED   max_rel_dev = 9.25e-10   (worst at l = 10)
+  OVERALL: APPROVED
+
+fix_modes_c_lmlpmp_untilted_E8_LA1.20_LAy0.0_LBx0.7_LBz1_LCy1.4_x=0_0_0_lmax15.npy
+  l_max = 15
+  Test 1: C_{l m, l' -m'} = (-1)^{m+m'} C*_{l -m, l' m'}   (m'<0)
+    TT: APPROVED   rel_err = 7.87e-09   (worst at l,m,l',m' = 3,0,2,-2)
+    EE: APPROVED   rel_err = 1.69e-09   (worst at l,m,l',m' = 3,0,2,-2)
+    BB: APPROVED   rel_err = 4.45e-09   (worst at l,m,l',m' = 3,0,2,-2)
+    TE: APPROVED   rel_err = 3.17e-08   (worst at l,m,l',m' = 3,0,2,-2)
+    EB: APPROVED   rel_err = 5.86e-07   (worst at l,m,l',m' = 3,0,2,-1)
+    TB: APPROVED   rel_err = 6.14e-07   (worst at l,m,l',m' = 4,0,2,-2)
+  Test 2: C^{XX}_{l m, l' m'} = C^{XX*}_{l' m', l m}       (auto only)
+    TT: APPROVED   rel_err = 4.18e-09   (worst at l,m,l',m' = 2,-2,2,1)
+    EE: APPROVED   rel_err = 3.99e-09   (worst at l,m,l',m' = 3,-1,3,0)
+    BB: APPROVED   rel_err = 4.30e-09   (worst at l,m,l',m' = 3,-2,3,1)
+  Test 3: C_{l -m, l' -m'} = (-1)^{m+m'} C*_{l m, l' m'}
+    TT: APPROVED   rel_err = 1.29e-08   (worst at l,m,l',m' = 2,0,3,0)
+    EE: APPROVED   rel_err = 1.25e-08   (worst at l,m,l',m' = 2,0,3,0)
+    BB: APPROVED   rel_err = 1.48e-08   (worst at l,m,l',m' = 3,0,4,0)
+    TE: APPROVED   rel_err = 3.17e-08   (worst at l,m,l',m' = 3,0,2,-2)
+    EB: APPROVED   rel_err = 5.86e-07   (worst at l,m,l',m' = 3,0,2,-1)
+    TB: APPROVED   rel_err = 6.14e-07   (worst at l,m,l',m' = 4,0,2,-2)
+  Test 4: diagonal C_l vs covering space (CAMB), l >= 10
+    TT: APPROVED   max_rel_dev = 3.51e-04   (worst at l = 10)
+    EE: APPROVED   max_rel_dev = 1.05e-02   (worst at l = 12)
+    BB: APPROVED   max_rel_dev = 1.06e-02   (worst at l = 15)
+    TE: APPROVED   max_rel_dev = 2.36e-04   (worst at l = 11)
+    EB: APPROVED   max_rel_dev = 2.50e-10   (worst at l = 10)
+    TB: APPROVED   max_rel_dev = 1.47e-09   (worst at l = 10)
+  OVERALL: APPROVED
+
+fix_modes_c_lmlpmp_untilted_E8_LA1.30_LAy0.0_LBx0.7_LBz1_LCy1.4_x=0_0_0_lmax15.npy
+  l_max = 15
+  Test 1: C_{l m, l' -m'} = (-1)^{m+m'} C*_{l -m, l' m'}   (m'<0)
+    TT: APPROVED   rel_err = 2.73e-09   (worst at l,m,l',m' = 4,0,3,-2)
+    EE: APPROVED   rel_err = 2.70e-09   (worst at l,m,l',m' = 3,0,2,-2)
+    BB: APPROVED   rel_err = 4.37e-09   (worst at l,m,l',m' = 5,0,4,-4)
+    TE: APPROVED   rel_err = 1.61e-08   (worst at l,m,l',m' = 7,0,2,-2)
+    EB: APPROVED   rel_err = 3.72e-07   (worst at l,m,l',m' = 5,0,2,-1)
+    TB: APPROVED   rel_err = 8.61e-07   (worst at l,m,l',m' = 5,0,3,-2)
+  Test 2: C^{XX}_{l m, l' m'} = C^{XX*}_{l' m', l m}       (auto only)
+    TT: APPROVED   rel_err = 3.53e-09   (worst at l,m,l',m' = 3,-3,3,2)
+    EE: APPROVED   rel_err = 1.77e-09   (worst at l,m,l',m' = 5,-1,5,0)
+    BB: APPROVED   rel_err = 5.12e-09   (worst at l,m,l',m' = 4,-1,4,0)
+  Test 3: C_{l -m, l' -m'} = (-1)^{m+m'} C*_{l m, l' m'}
+    TT: APPROVED   rel_err = 3.56e-08   (worst at l,m,l',m' = 2,0,3,0)
+    EE: APPROVED   rel_err = 8.94e-09   (worst at l,m,l',m' = 3,0,4,0)
+    BB: APPROVED   rel_err = 1.94e-08   (worst at l,m,l',m' = 2,0,3,0)
+    TE: APPROVED   rel_err = 5.35e-08   (worst at l,m,l',m' = 2,0,3,0)
+    EB: APPROVED   rel_err = 8.13e-07   (worst at l,m,l',m' = 2,-1,3,0)
+    TB: APPROVED   rel_err = 9.95e-07   (worst at l,m,l',m' = 2,-2,2,0)
+  Test 4: diagonal C_l vs covering space (CAMB), l >= 10
+    TT: APPROVED   max_rel_dev = 2.74e-04   (worst at l = 11)
+    EE: APPROVED   max_rel_dev = 1.05e-02   (worst at l = 12)
+    BB: APPROVED   max_rel_dev = 1.06e-02   (worst at l = 15)
+    TE: APPROVED   max_rel_dev = 1.72e-04   (worst at l = 10)
+    EB: APPROVED   max_rel_dev = 1.74e-10   (worst at l = 12)
+    TB: APPROVED   max_rel_dev = 8.68e-10   (worst at l = 10)
+  OVERALL: APPROVED
+
+fix_modes_c_lmlpmp_untilted_E9_LA0.90_LAy0.0_Ly1.4_L2x0.7_L2z1_x=0_0_0_lmax60.npy
+  l_max = 15
+  Test 1: C_{l m, l' -m'} = (-1)^{m+m'} C*_{l -m, l' m'}   (m'<0)
+    TT: APPROVED   rel_err = 6.33e-09   (worst at l,m,l',m' = 3,0,2,-1)
+    EE: APPROVED   rel_err = 4.14e-09   (worst at l,m,l',m' = 5,0,4,-4)
+    BB: APPROVED   rel_err = 1.25e-08   (worst at l,m,l',m' = 3,0,2,-1)
+    TE: APPROVED   rel_err = 1.90e-08   (worst at l,m,l',m' = 6,0,3,-3)
+    EB: APPROVED   rel_err = 2.13e-07   (worst at l,m,l',m' = 4,0,2,-1)
+    TB: APPROVED   rel_err = 5.21e-07   (worst at l,m,l',m' = 4,0,2,-1)
+  Test 2: C^{XX}_{l m, l' m'} = C^{XX*}_{l' m', l m}       (auto only)
+    TT: APPROVED   rel_err = 1.66e-17   (worst at l,m,l',m' = 2,-2,2,0)
+    EE: APPROVED   rel_err = 1.94e-16   (worst at l,m,l',m' = 2,-2,2,0)
+    BB: APPROVED   rel_err = 2.35e-17   (worst at l,m,l',m' = 2,-2,2,0)
+  Test 3: C_{l -m, l' -m'} = (-1)^{m+m'} C*_{l m, l' m'}
+    TT: APPROVED   rel_err = 1.73e-08   (worst at l,m,l',m' = 3,0,4,0)
+    EE: APPROVED   rel_err = 1.72e-08   (worst at l,m,l',m' = 4,0,5,0)
+    BB: APPROVED   rel_err = 1.37e-08   (worst at l,m,l',m' = 4,0,5,0)
+    TE: APPROVED   rel_err = 7.46e-08   (worst at l,m,l',m' = 5,0,2,0)
+    EB: APPROVED   rel_err = 7.56e-07   (worst at l,m,l',m' = 2,-1,2,0)
+    TB: APPROVED   rel_err = 8.14e-07   (worst at l,m,l',m' = 3,-1,3,0)
+  Test 4: diagonal C_l vs covering space (CAMB), l >= 10
+    TT: APPROVED   max_rel_dev = 1.12e-02   (worst at l = 10)
+    EE: APPROVED   max_rel_dev = 1.11e-02   (worst at l = 15)
+    BB: APPROVED   max_rel_dev = 1.12e-02   (worst at l = 12)
+    TE: APPROVED   max_rel_dev = 1.91e-03   (worst at l = 11)
+    EB: APPROVED   max_rel_dev = 3.25e-11   (worst at l = 15)
+    TB: APPROVED   max_rel_dev = 4.86e-10   (worst at l = 10)
+  OVERALL: APPROVED
+
+fix_modes_c_lmlpmp_untilted_E9_LA1.00_LAy0.0_Ly1.4_L2x0.7_L2z1_x=0_0_0_lmax60.npy
+  l_max = 15
+  Test 1: C_{l m, l' -m'} = (-1)^{m+m'} C*_{l -m, l' m'}   (m'<0)
+    TT: APPROVED   rel_err = 9.81e-09   (worst at l,m,l',m' = 3,0,2,-1)
+    EE: APPROVED   rel_err = 5.25e-09   (worst at l,m,l',m' = 4,0,3,-1)
+    BB: APPROVED   rel_err = 3.79e-09   (worst at l,m,l',m' = 5,0,4,-3)
+    TE: APPROVED   rel_err = 3.04e-08   (worst at l,m,l',m' = 5,0,2,-2)
+    EB: APPROVED   rel_err = 7.57e-07   (worst at l,m,l',m' = 4,0,2,-1)
+    TB: APPROVED   rel_err = 1.18e-06   (worst at l,m,l',m' = 4,0,2,-2)
+  Test 2: C^{XX}_{l m, l' m'} = C^{XX*}_{l' m', l m}       (auto only)
+    TT: APPROVED   rel_err = 4.19e-17   (worst at l,m,l',m' = 2,-2,2,0)
+    EE: APPROVED   rel_err = 1.08e-16   (worst at l,m,l',m' = 2,-2,2,0)
+    BB: APPROVED   rel_err = 5.79e-17   (worst at l,m,l',m' = 2,-2,2,0)
+  Test 3: C_{l -m, l' -m'} = (-1)^{m+m'} C*_{l m, l' m'}
+    TT: APPROVED   rel_err = 1.61e-08   (worst at l,m,l',m' = 4,0,5,0)
+    EE: APPROVED   rel_err = 8.07e-09   (worst at l,m,l',m' = 4,0,5,0)
+    BB: APPROVED   rel_err = 3.31e-08   (worst at l,m,l',m' = 2,0,3,0)
+    TE: APPROVED   rel_err = 6.92e-08   (worst at l,m,l',m' = 6,0,3,0)
+    EB: APPROVED   rel_err = 8.99e-07   (worst at l,m,l',m' = 2,-1,2,0)
+    TB: APPROVED   rel_err = 1.67e-06   (worst at l,m,l',m' = 2,-1,2,0)
+  Test 4: diagonal C_l vs covering space (CAMB), l >= 10
+    TT: APPROVED   max_rel_dev = 2.79e-03   (worst at l = 10)
+    EE: APPROVED   max_rel_dev = 1.14e-02   (worst at l = 14)
+    BB: APPROVED   max_rel_dev = 1.17e-02   (worst at l = 14)
+    TE: APPROVED   max_rel_dev = 8.02e-04   (worst at l = 10)
+    EB: APPROVED   max_rel_dev = 1.15e-10   (worst at l = 10)
+    TB: APPROVED   max_rel_dev = 4.20e-10   (worst at l = 10)
+  OVERALL: APPROVED
+
+fix_modes_c_lmlpmp_untilted_E9_LA1.10_LAy0.0_Ly1.4_L2x0.7_L2z1_x=0_0_0_lmax60.npy
+  l_max = 15
+  Test 1: C_{l m, l' -m'} = (-1)^{m+m'} C*_{l -m, l' m'}   (m'<0)
+    TT: APPROVED   rel_err = 1.15e-08   (worst at l,m,l',m' = 3,0,2,-1)
+    EE: APPROVED   rel_err = 4.28e-09   (worst at l,m,l',m' = 5,0,4,-4)
+    BB: APPROVED   rel_err = 4.93e-09   (worst at l,m,l',m' = 5,0,2,-2)
+    TE: APPROVED   rel_err = 1.53e-08   (worst at l,m,l',m' = 7,0,2,-2)
+    EB: APPROVED   rel_err = 1.13e-06   (worst at l,m,l',m' = 4,0,2,-1)
+    TB: APPROVED   rel_err = 2.10e-06   (worst at l,m,l',m' = 4,0,2,-1)
+  Test 2: C^{XX}_{l m, l' m'} = C^{XX*}_{l' m', l m}       (auto only)
+    TT: APPROVED   rel_err = 2.20e-17   (worst at l,m,l',m' = 2,-2,2,1)
+    EE: APPROVED   rel_err = 1.16e-16   (worst at l,m,l',m' = 2,-2,2,0)
+    BB: APPROVED   rel_err = 1.18e-16   (worst at l,m,l',m' = 2,-2,2,0)
+  Test 3: C_{l -m, l' -m'} = (-1)^{m+m'} C*_{l m, l' m'}
+    TT: APPROVED   rel_err = 3.51e-08   (worst at l,m,l',m' = 2,0,3,0)
+    EE: APPROVED   rel_err = 1.88e-08   (worst at l,m,l',m' = 2,0,3,0)
+    BB: APPROVED   rel_err = 1.94e-08   (worst at l,m,l',m' = 2,0,3,0)
+    TE: APPROVED   rel_err = 6.28e-08   (worst at l,m,l',m' = 2,0,3,0)
+    EB: APPROVED   rel_err = 2.08e-06   (worst at l,m,l',m' = 2,-1,4,0)
+    TB: APPROVED   rel_err = 2.93e-06   (worst at l,m,l',m' = 3,-2,3,0)
+  Test 4: diagonal C_l vs covering space (CAMB), l >= 10
+    TT: APPROVED   max_rel_dev = 5.77e-04   (worst at l = 11)
+    EE: APPROVED   max_rel_dev = 1.05e-02   (worst at l = 12)
+    BB: APPROVED   max_rel_dev = 1.06e-02   (worst at l = 15)
+    TE: APPROVED   max_rel_dev = 3.68e-04   (worst at l = 10)
+    EB: APPROVED   max_rel_dev = 7.04e-11   (worst at l = 11)
+    TB: APPROVED   max_rel_dev = 2.39e-10   (worst at l = 10)
+  OVERALL: APPROVED
+
+fix_modes_c_lmlpmp_untilted_E9_LA1.20_LAy0.0_Ly1.4_L2x0.7_L2z1_x=0_0_0_lmax60.npy
+  l_max = 15
+  Test 1: C_{l m, l' -m'} = (-1)^{m+m'} C*_{l -m, l' m'}   (m'<0)
+    TT: APPROVED   rel_err = 9.08e-09   (worst at l,m,l',m' = 3,0,2,-1)
+    EE: APPROVED   rel_err = 6.62e-09   (worst at l,m,l',m' = 4,0,3,-1)
+    BB: APPROVED   rel_err = 6.14e-09   (worst at l,m,l',m' = 4,0,3,-1)
+    TE: APPROVED   rel_err = 1.26e-08   (worst at l,m,l',m' = 7,0,4,-1)
+    EB: APPROVED   rel_err = 1.50e-06   (worst at l,m,l',m' = 4,0,2,-1)
+    TB: APPROVED   rel_err = 4.83e-06   (worst at l,m,l',m' = 4,0,2,-1)
+  Test 2: C^{XX}_{l m, l' m'} = C^{XX*}_{l' m', l m}       (auto only)
+    TT: APPROVED   rel_err = 4.48e-17   (worst at l,m,l',m' = 2,-2,2,0)
+    EE: APPROVED   rel_err = 1.78e-16   (worst at l,m,l',m' = 2,-2,2,0)
+    BB: APPROVED   rel_err = 7.83e-17   (worst at l,m,l',m' = 2,-2,2,0)
+  Test 3: C_{l -m, l' -m'} = (-1)^{m+m'} C*_{l m, l' m'}
+    TT: APPROVED   rel_err = 2.08e-08   (worst at l,m,l',m' = 4,0,5,0)
+    EE: APPROVED   rel_err = 1.11e-08   (worst at l,m,l',m' = 4,0,5,0)
+    BB: APPROVED   rel_err = 6.14e-09   (worst at l,m,l',m' = 3,-1,4,0)
+    TE: APPROVED   rel_err = 6.03e-08   (worst at l,m,l',m' = 6,0,3,0)
+    EB: APPROVED   rel_err = 3.77e-06   (worst at l,m,l',m' = 2,-1,4,0)
+    TB: APPROVED   rel_err = 4.83e-06   (worst at l,m,l',m' = 4,0,2,-1)
+  Test 4: diagonal C_l vs covering space (CAMB), l >= 10
+    TT: APPROVED   max_rel_dev = 2.44e-04   (worst at l = 11)
+    EE: APPROVED   max_rel_dev = 1.05e-02   (worst at l = 12)
+    BB: APPROVED   max_rel_dev = 1.06e-02   (worst at l = 15)
+    TE: APPROVED   max_rel_dev = 2.26e-04   (worst at l = 10)
+    EB: APPROVED   max_rel_dev = 7.22e-11   (worst at l = 11)
+    TB: APPROVED   max_rel_dev = 2.70e-10   (worst at l = 10)
+  OVERALL: APPROVED
+
+fix_modes_c_lmlpmp_untilted_E9_LA1.30_LAy0.0_Ly1.4_L2x0.7_L2z1_x=0_0_0_lmax60.npy
+  l_max = 15
+  Test 1: C_{l m, l' -m'} = (-1)^{m+m'} C*_{l -m, l' m'}   (m'<0)
+    TT: APPROVED   rel_err = 4.73e-09   (worst at l,m,l',m' = 5,0,4,-1)
+    EE: APPROVED   rel_err = 5.18e-09   (worst at l,m,l',m' = 4,0,3,-3)
+    BB: APPROVED   rel_err = 3.74e-09   (worst at l,m,l',m' = 3,0,2,-2)
+    TE: APPROVED   rel_err = 3.36e-08   (worst at l,m,l',m' = 5,0,2,-2)
+    EB: APPROVED   rel_err = 1.64e-06   (worst at l,m,l',m' = 4,0,2,-1)
+    TB: APPROVED   rel_err = 2.26e-06   (worst at l,m,l',m' = 5,0,3,-2)
+  Test 2: C^{XX}_{l m, l' m'} = C^{XX*}_{l' m', l m}       (auto only)
+    TT: APPROVED   rel_err = 4.28e-17   (worst at l,m,l',m' = 2,-2,2,0)
+    EE: APPROVED   rel_err = 5.86e-17   (worst at l,m,l',m' = 14,-2,14,0)
+    BB: APPROVED   rel_err = 1.71e-16   (worst at l,m,l',m' = 2,-2,2,0)
+  Test 3: C_{l -m, l' -m'} = (-1)^{m+m'} C*_{l m, l' m'}
+    TT: APPROVED   rel_err = 2.54e-08   (worst at l,m,l',m' = 3,0,4,0)
+    EE: APPROVED   rel_err = 1.91e-08   (worst at l,m,l',m' = 2,0,3,0)
+    BB: APPROVED   rel_err = 2.57e-08   (worst at l,m,l',m' = 2,0,3,0)
+    TE: APPROVED   rel_err = 7.72e-08   (worst at l,m,l',m' = 3,0,2,0)
+    EB: APPROVED   rel_err = 3.44e-06   (worst at l,m,l',m' = 3,-1,5,0)
+    TB: APPROVED   rel_err = 5.55e-06   (worst at l,m,l',m' = 2,-1,2,0)
+  Test 4: diagonal C_l vs covering space (CAMB), l >= 10
+    TT: APPROVED   max_rel_dev = 1.85e-04   (worst at l = 11)
+    EE: APPROVED   max_rel_dev = 1.05e-02   (worst at l = 12)
+    BB: APPROVED   max_rel_dev = 1.06e-02   (worst at l = 15)
+    TE: APPROVED   max_rel_dev = 1.92e-04   (worst at l = 10)
+    EB: APPROVED   max_rel_dev = 1.94e-10   (worst at l = 10)
+    TB: APPROVED   max_rel_dev = 8.96e-10   (worst at l = 10)
+  OVERALL: APPROVED
+
+====================================================================================================
+SUMMARY
+APPROVED  fix_modes_c_lmlpmp_tilted_E10_LA0.66_LAy0.0_LBx0.7_LBz1_LCy1.4_x=-0.1_0.34_0.0_lmax15.npy
+APPROVED  fix_modes_c_lmlpmp_tilted_E10_LA0.73_LAy0.0_LBx0.7_LBz1_LCy1.4_x=-0.1_0.34_0.0_lmax15.npy
+APPROVED  fix_modes_c_lmlpmp_tilted_E10_LA0.80_LAy0.0_LBx0.7_LBz1_LCy1.4_x=-0.1_0.34_0.0_lmax15.npy
+APPROVED  fix_modes_c_lmlpmp_tilted_E10_LA0.88_LAy0.0_LBx0.7_LBz1_LCy1.4_x=-0.1_0.34_0.0_lmax15.npy
+APPROVED  fix_modes_c_lmlpmp_tilted_E10_LA0.95_LAy0.0_LBx0.7_LBz1_LCy1.4_x=-0.1_0.34_0.0_lmax15.npy
+APPROVED  fix_modes_c_lmlpmp_tilted_E7_LA0.66_LAy0.0_Ly1.4_L2x0.7_L2z1_x=-0.1_0.34_0.0_lmax60.npy
+APPROVED  fix_modes_c_lmlpmp_tilted_E7_LA0.73_LAy0.0_Ly1.4_L2x0.7_L2z1_x=-0.1_0.34_0.0_lmax60.npy
+APPROVED  fix_modes_c_lmlpmp_tilted_E7_LA0.80_LAy0.0_Ly1.4_L2x0.7_L2z1_x=-0.1_0.34_0.0_lmax60.npy
+APPROVED  fix_modes_c_lmlpmp_tilted_E7_LA0.88_LAy0.0_Ly1.4_L2x0.7_L2z1_x=-0.1_0.34_0.0_lmax60.npy
+APPROVED  fix_modes_c_lmlpmp_tilted_E7_LA0.95_LAy0.0_Ly1.4_L2x0.7_L2z1_x=-0.1_0.34_0.0_lmax60.npy
+APPROVED  fix_modes_c_lmlpmp_tilted_E8_LA0.66_LAy0.0_LBx0.7_LBz1_LCy1.4_x=-0.1_0.34_0.0_lmax15.npy
+APPROVED  fix_modes_c_lmlpmp_tilted_E8_LA0.73_LAy0.0_LBx0.7_LBz1_LCy1.4_x=-0.1_0.34_0.0_lmax15.npy
+APPROVED  fix_modes_c_lmlpmp_tilted_E8_LA0.80_LAy0.0_LBx0.7_LBz1_LCy1.4_x=-0.1_0.34_0.0_lmax15.npy
+APPROVED  fix_modes_c_lmlpmp_tilted_E8_LA0.88_LAy0.0_LBx0.7_LBz1_LCy1.4_x=-0.1_0.34_0.0_lmax15.npy
+APPROVED  fix_modes_c_lmlpmp_tilted_E8_LA0.95_LAy0.0_LBx0.7_LBz1_LCy1.4_x=-0.1_0.34_0.0_lmax15.npy
+APPROVED  fix_modes_c_lmlpmp_tilted_E9_LA0.66_LAy0.0_Ly1.4_L2x0.7_L2z1_x=-0.1_0.34_0.0_lmax60.npy
+APPROVED  fix_modes_c_lmlpmp_tilted_E9_LA0.73_LAy0.0_Ly1.4_L2x0.7_L2z1_x=-0.1_0.34_0.0_lmax60.npy
+APPROVED  fix_modes_c_lmlpmp_tilted_E9_LA0.80_LAy0.0_Ly1.4_L2x0.7_L2z1_x=-0.1_0.34_0.0_lmax60.npy
+APPROVED  fix_modes_c_lmlpmp_tilted_E9_LA0.88_LAy0.0_Ly1.4_L2x0.7_L2z1_x=-0.1_0.34_0.0_lmax60.npy
+APPROVED  fix_modes_c_lmlpmp_tilted_E9_LA0.95_LAy0.0_Ly1.4_L2x0.7_L2z1_x=-0.1_0.34_0.0_lmax60.npy
+APPROVED  fix_modes_c_lmlpmp_untilted_E10_LA0.90_LAy0.0_LBx0.7_LBz1_LCy1.4_x=0_0_0_lmax15.npy
+APPROVED  fix_modes_c_lmlpmp_untilted_E10_LA1.00_LAy0.0_LBx0.7_LBz1_LCy1.4_x=0_0_0_lmax15.npy
+APPROVED  fix_modes_c_lmlpmp_untilted_E10_LA1.10_LAy0.0_LBx0.7_LBz1_LCy1.4_x=0_0_0_lmax15.npy
+APPROVED  fix_modes_c_lmlpmp_untilted_E10_LA1.20_LAy0.0_LBx0.7_LBz1_LCy1.4_x=0_0_0_lmax15.npy
+APPROVED  fix_modes_c_lmlpmp_untilted_E10_LA1.30_LAy0.0_LBx0.7_LBz1_LCy1.4_x=0_0_0_lmax15.npy
+APPROVED  fix_modes_c_lmlpmp_untilted_E7_LA0.90_LAy0.0_Ly1.4_L2x0.7_L2z1_x=0_0_0_lmax60.npy
+APPROVED  fix_modes_c_lmlpmp_untilted_E7_LA1.00_LAy0.0_Ly1.4_L2x0.7_L2z1_x=0_0_0_lmax60.npy
+APPROVED  fix_modes_c_lmlpmp_untilted_E7_LA1.10_LAy0.0_Ly1.4_L2x0.7_L2z1_x=0_0_0_lmax60.npy
+APPROVED  fix_modes_c_lmlpmp_untilted_E7_LA1.20_LAy0.0_Ly1.4_L2x0.7_L2z1_x=0_0_0_lmax60.npy
+APPROVED  fix_modes_c_lmlpmp_untilted_E7_LA1.30_LAy0.0_Ly1.4_L2x0.7_L2z1_x=0_0_0_lmax60.npy
+APPROVED  fix_modes_c_lmlpmp_untilted_E8_LA0.90_LAy0.0_LBx0.7_LBz1_LCy1.4_x=0_0_0_lmax15.npy
+APPROVED  fix_modes_c_lmlpmp_untilted_E8_LA1.00_LAy0.0_LBx0.7_LBz1_LCy1.4_x=0_0_0_lmax15.npy
+APPROVED  fix_modes_c_lmlpmp_untilted_E8_LA1.10_LAy0.0_LBx0.7_LBz1_LCy1.4_x=0_0_0_lmax15.npy
+APPROVED  fix_modes_c_lmlpmp_untilted_E8_LA1.20_LAy0.0_LBx0.7_LBz1_LCy1.4_x=0_0_0_lmax15.npy
+APPROVED  fix_modes_c_lmlpmp_untilted_E8_LA1.30_LAy0.0_LBx0.7_LBz1_LCy1.4_x=0_0_0_lmax15.npy
+APPROVED  fix_modes_c_lmlpmp_untilted_E9_LA0.90_LAy0.0_Ly1.4_L2x0.7_L2z1_x=0_0_0_lmax60.npy
+APPROVED  fix_modes_c_lmlpmp_untilted_E9_LA1.00_LAy0.0_Ly1.4_L2x0.7_L2z1_x=0_0_0_lmax60.npy
+APPROVED  fix_modes_c_lmlpmp_untilted_E9_LA1.10_LAy0.0_Ly1.4_L2x0.7_L2z1_x=0_0_0_lmax60.npy
+APPROVED  fix_modes_c_lmlpmp_untilted_E9_LA1.20_LAy0.0_Ly1.4_L2x0.7_L2z1_x=0_0_0_lmax60.npy
+APPROVED  fix_modes_c_lmlpmp_untilted_E9_LA1.30_LAy0.0_Ly1.4_L2x0.7_L2z1_x=0_0_0_lmax60.npy
