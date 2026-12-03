@@ -442,8 +442,13 @@ class Topology:
         for proc in jobs:
             proc.join() #Waits for each process to complete before moving on.
             proc.close()
-            
-        # The final c_lmlpmp that is the sum of contribution from each process  
+
+        # Stop if a worker died (e.g. killed or out of memory): otherwise its part of the sum
+        # would be silently missing and an incomplete matrix would be saved.
+        if len(return_dict) != size:
+            raise RuntimeError(f"Only {len(return_dict)}/{size} workers returned results; the matrix would be incomplete.")
+
+        # The final c_lmlpmp that is the sum of contribution from each process
         for array in return_dict.values():
             c_lmlpmp += array 
         for ell in range(2, l_max+1):

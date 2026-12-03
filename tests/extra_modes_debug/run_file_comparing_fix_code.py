@@ -13,8 +13,8 @@ Run from this folder:  nohup python3 run_file.py > run.log 2>&1 &
 import sys, os
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 import numpy as np
-from src.E7_fix_B_minus import E7 as E7_fix_B_minus
-from src.E7_fix_modes import E7 as E7_fix_modes
+from tests.E7_fix_B_minus import E7 as E7_fix_B_minus
+from src.E7 import E7 as E7_fix_modes
 import parameter_files.default_E7 as parameter_file
 
 VERSIONS = {

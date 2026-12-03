@@ -6,7 +6,7 @@ from numba import njit, prange, jit
 from numba_progress import ProgressBar
 
 
-class E9(Topology):
+class E7(Topology):
   def __init__(self, param, debug=True, make_run_folder = False):
     L_LSS = 13824.9 * 2
     self.LAx = param['LAx'] * L_LSS
@@ -22,7 +22,7 @@ class E9(Topology):
 
     self.param = param
     
-    print('Running - E9 l_max={}_LAx_{}_LAy_{}_L1y_{}_L2x_{}_L2z_{}_x_{}_y_{}_z_{}'.format(self.l_max, 
+    print('Running - E7 l_max={}_LAx_{}_LAy_{}_L1y_{}_L2x_{}_L2z_{}_x_{}_y_{}_z_{}'.format(self.l_max, 
     int(self.LAx), int(self.LAy), 
     int(self.L1y), int(self.L2x), int(self.L2z), 
     "{:.2f}".format(param['x0'][0]),
@@ -89,7 +89,6 @@ class E9(Topology):
     )
 
 
-
   def get_list_of_k_phi_theta(self):
 
     k_amp, phi, theta, self.tilde_xi, self.first_eigenmode_index_split, self.second_eigenmode_index_split = get_list_of_k_phi_theta(max(self.k_max_list), self.k_list[0], self.LAx, 
@@ -106,7 +105,7 @@ def get_list_of_k_phi_theta(k_max, k_min, L_Ax, L_Ay, L_1y, L_2x, L_2z, x0):
 
     n_x_max = int(np.ceil((k_max * L_Ax) / np.pi))
     n_y_max = int(np.ceil((k_max * L_1y) / (2 * np.pi)))
-    n_z_max = int(np.ceil(((L_2z / 2 * np.pi) * (k_max + ((np.pi * L_2x * n_x_max) / (L_2z * L_Ax)) + ((np.pi * n_y_max) / L_2z)))))
+    n_z_max = int(np.ceil(k_max * L_2z / (2*pi) + n_x_max / 2)) 
 
     list_length = n_x_max * n_y_max * n_z_max * 8
     k_amp = np.zeros(list_length)
@@ -118,14 +117,13 @@ def get_list_of_k_phi_theta(k_max, k_min, L_Ax, L_Ay, L_1y, L_2x, L_2z, x0):
     cur_index = 0
     
     # 1 Subspace
-    
-    modes = [(nx, 0, nz) for nx in range(-n_x_max, n_x_max + 1) for nz in range(-n_z_max, n_z_max + 1) if nx != 0 or nz != 0]
+    modes = [(nx, 0, nz) for nx in range(-n_x_max, n_x_max + 1) if nx % 2 == 0 for nz in range(-n_z_max, n_z_max + 1) if nx != 0 or nz != 0]
     k_y = 0
 
     for (n_x, n_y, n_z) in modes:
 
         k_x = (np.pi * n_x) / L_Ax
-        k_z = (2 * np.pi / L_2z) * (n_z - (((n_x * L_2x) / (2 * L_Ax)) ) - (n_y / 2))
+        k_z = (2 * np.pi / L_2z) * (n_z - ((n_x / (2 * L_Ax)) * L_2x))
         
         k_vec = np.array([k_x, k_y, k_z])
         k_amp_cur = np.linalg.norm(k_vec)
@@ -146,15 +144,14 @@ def get_list_of_k_phi_theta(k_max, k_min, L_Ax, L_Ay, L_1y, L_2x, L_2z, x0):
     subspace1_interval = [0, cur_index]
 
     # 2 Subspace
-
     modes = [(nx, ny, nz) for nx in range(-n_x_max, n_x_max + 1) for ny in range(1, n_y_max + 1) for nz in range(-n_z_max, n_z_max + 1) if not (nx == 0 and ny == 0 and nz == 0)]   
 
     for (n_x, n_y, n_z) in modes:
                 
         k_x = (np.pi * n_x) / L_Ax
         k_y = (2 * np.pi * n_y) / L_1y
-        k_z = (2 * np.pi / L_2z) * (n_z - ((n_x * L_2x) / (2 * L_Ax) - (n_y / 2)))
-
+        k_z = (2 * np.pi / L_2z) * (n_z - ((n_x * L_2x) / (2 * L_Ax)))
+        
         k_vec = np.array([k_x, k_y, k_z])
         k_amp_cur = np.linalg.norm(k_vec)
         
@@ -181,7 +178,6 @@ def get_list_of_k_phi_theta(k_max, k_min, L_Ax, L_Ay, L_1y, L_2x, L_2z, x0):
     print(f"Intervals: \n 1 supspace - {subspace1_interval} \n 2 subspace - {subspace2_interval}")
                   
     return k_amp, phi, theta, tilde_xi, subspace1_interval, subspace2_interval
-
 
 
 @njit(nogil=True, parallel=False)
@@ -248,14 +244,15 @@ def get_c_lmlpmp(min_ell,
 
 
                 xi_T_lm = cur_tilde_xi[0] * wigner_D_l_m_plus2 + cur_tilde_xi[1] * wigner_D_l_m_minus2
-                xi_E_lm = xi_T_lm #Not (-1) because the CAMB convention in the transfer functions
-                xi_B_lm = -(cur_tilde_xi[0] * wigner_D_l_m_plus2 - cur_tilde_xi[1] * wigner_D_l_m_minus2)
+                xi_E_lm = xi_T_lm   #Not (-1) because the CAMB convention in the transfer functions
+                xi_B_lm = cur_tilde_xi[0] * wigner_D_l_m_plus2 - cur_tilde_xi[1] * wigner_D_l_m_minus2
 
                 for ell_p in range(l_start, ell_p_range[1] + 1):
 
                     coef_T_ell_p = ipow[(ell - ell_p)%4] * sqrt(pi* (2 * ell_p + 1) * (ell_p + 2) * (ell_p + 1) * ell_p * (ell_p - 1) / 2)
                     coef_E_B_ell_p = ipow[(ell - ell_p)%4] * sqrt(pi* (2 * ell_p + 1)/2)
 
+                    # coefficients for the lower block (row ell_p, column ell)
                     coef_T_ell_p_low = ipow[(ell_p - ell)%4] * sqrt(pi* (2 * ell_p + 1) * (ell_p + 2) * (ell_p + 1) * ell_p * (ell_p - 1) / 2)
                     coef_E_B_ell_p_low = ipow[(ell_p - ell)%4] * sqrt(pi* (2 * ell_p + 1)/2)
 
@@ -268,11 +265,10 @@ def get_c_lmlpmp(min_ell,
 
                         wigner_D_l_m_p_plus2 = wigner_d_l_m_2[wigner_d_l_m_index, wigner_d_l_m_2_cur_index] * phase_list_minus[abs_m_p] 
                         wigner_D_l_m_p_minus2 =  wigner_d_l_m_2[wigner_d_l_m_index, total_num_l_m + wigner_d_l_m_2_cur_index] * phase_list_minus[abs_m_p]  
-    
 
                         xi_T_lm_p = cur_tilde_xi[0] * wigner_D_l_m_p_plus2 + cur_tilde_xi[1] * wigner_D_l_m_p_minus2
                         xi_E_lm_p = xi_T_lm_p #Not (-1) because the CAMB convention in the transfer functions
-                        xi_B_lm_p = -(cur_tilde_xi[0] * wigner_D_l_m_p_plus2 - cur_tilde_xi[1] * wigner_D_l_m_p_minus2)
+                        xi_B_lm_p = cur_tilde_xi[0] * wigner_D_l_m_p_plus2 - cur_tilde_xi[1] * wigner_D_l_m_p_minus2
                                                                         
                         Xi_TT = xi_T_lm * conjugate(xi_T_lm_p)
                         Xi_EE = xi_E_lm * conjugate(xi_E_lm_p)
@@ -300,7 +296,6 @@ def get_c_lmlpmp(min_ell,
                         C_lmlpmp[5, lm_index_cur, lm_p_index_cur] += coef_T_ell * coef_E_B_ell_p * integrand[5, k_unique_index_cur, ell_p, ell] * Xi_TB  # integrand[5][a,b] = Delta_B(a)*Delta_T(b) (topology.py), so indices are swapped to get Delta_T*Delta_B
 
                         if ell != ell_p:
-
                             Xi_TE_low = xi_T_lm_p * conjugate(xi_E_lm)
                             Xi_EB_low = xi_E_lm_p * conjugate(xi_B_lm)
                             Xi_TB_low = xi_T_lm_p * conjugate(xi_B_lm)
@@ -345,6 +340,7 @@ def get_c_lmlpmp(min_ell,
                     wigner_D_l_m_plus2 = wigner_d_l_m_2[wigner_d_l_m_index, wigner_d_l_m_2_cur_index] * phase_list_minus[abs_m] 
                     wigner_D_l_m_minus2 =  wigner_d_l_m_2[wigner_d_l_m_index, total_num_l_m + wigner_d_l_m_2_cur_index] * phase_list_minus[abs_m]  
 
+
                 xi_T_lm_plus = (cur_tilde_xi[0] * wigner_D_l_m_plus2 + cur_tilde_xi[1] * conjugate(wigner_D_l_m_minus2))
                 xi_T_lm_minus = (cur_tilde_xi[0] * wigner_D_l_m_minus2 + cur_tilde_xi[1] * conjugate(wigner_D_l_m_plus2))
 
@@ -359,6 +355,7 @@ def get_c_lmlpmp(min_ell,
                     coef_T_ell_p = ipow[(ell - ell_p)%4] * sqrt(pi* (2 * ell_p + 1) * (ell_p + 2) * (ell_p + 1) * ell_p * (ell_p - 1) / 2)
                     coef_E_B_ell_p = ipow[(ell - ell_p)%4] * sqrt(pi* (2 * ell_p + 1)/2)
 
+                    # coefficients for the lower block (row ell_p, column ell)
                     coef_T_ell_p_low = ipow[(ell_p - ell)%4] * sqrt(pi* (2 * ell_p + 1) * (ell_p + 2) * (ell_p + 1) * ell_p * (ell_p - 1) / 2)
                     coef_E_B_ell_p_low = ipow[(ell_p - ell)%4] * sqrt(pi* (2 * ell_p + 1)/2)
 
@@ -406,7 +403,7 @@ def get_c_lmlpmp(min_ell,
                         C_lmlpmp[5, lm_index_cur, lm_p_index_cur] += coef_T_ell * coef_E_B_ell_p  * integrand[5, k_unique_index_cur, ell_p, ell] * Xi_TB  # integrand[5][a,b] = Delta_B(a)*Delta_T(b) (topology.py), so indices are swapped to get Delta_T*Delta_B
 
                         if ell != ell_p:
-
+                            # Lower block: row (ell_p, m_p), column (ell, m), first field on the row
                             Xi_TE_low = (xi_T_lm_p_plus * conjugate(xi_E_lm_plus) + xi_T_lm_p_minus * conjugate(xi_E_lm_minus))
                             Xi_EB_low = (xi_E_lm_p_plus * conjugate(xi_B_lm_plus) + xi_E_lm_p_minus * conjugate(xi_B_lm_minus))
                             Xi_TB_low = (xi_T_lm_p_plus * conjugate(xi_B_lm_plus) + xi_T_lm_p_minus * conjugate(xi_B_lm_minus))

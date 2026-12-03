@@ -3,8 +3,8 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')
 from numba import cuda
 import os, multiprocessing as mp
 #from src.E7  import E7
-from src.E7_fix_modes import E7
-from src.E9_fix_modes  import E9
+from src.E7 import E7
+from src.E9  import E9
 from src.E8_fix_modes  import E8
 from src.E10_fix_modes import E10
 import numpy as np

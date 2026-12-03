@@ -89,6 +89,7 @@ class E7(Topology):
     )
 
 
+
   def get_list_of_k_phi_theta(self):
 
     k_amp, phi, theta, self.tilde_xi, self.first_eigenmode_index_split, self.second_eigenmode_index_split = get_list_of_k_phi_theta(max(self.k_max_list), self.k_list[0], self.LAx, 
@@ -117,7 +118,7 @@ def get_list_of_k_phi_theta(k_max, k_min, L_Ax, L_Ay, L_1y, L_2x, L_2z, x0):
     cur_index = 0
     
     # 1 Subspace
-    modes = [(nx, 0, nz) for nx in range(-n_x_max, n_x_max + 1) if nx % 2 == 0 for nz in range(-n_z_max, n_z_max + 1) if nx != 0 or nz != 0]
+    modes = [(nx, 0, nz) for nx in range(-n_x_max, n_x_max + 1) for nz in range(-n_z_max, n_z_max + 1) if nx != 0 or nz != 0]
     k_y = 0
 
     for (n_x, n_y, n_z) in modes:
@@ -144,7 +145,7 @@ def get_list_of_k_phi_theta(k_max, k_min, L_Ax, L_Ay, L_1y, L_2x, L_2z, x0):
     subspace1_interval = [0, cur_index]
 
     # 2 Subspace
-    modes = [(nx, ny, nz) for nx in range(-n_x_max, n_x_max + 1) for ny in range(1, n_y_max + 1) for nz in range(-n_z_max, n_z_max + 1) if not (nx == 0 and ny == 0 and nz == 0)]   
+    modes = [(nx, ny, nz) for nx in range(-n_x_max, n_x_max + 1) for ny in range(1, n_y_max + 1) for nz in range(-n_z_max, n_z_max + 1) if not (nx == 0 and ny == 0 and nz == 0)]
 
     for (n_x, n_y, n_z) in modes:
                 
@@ -245,7 +246,7 @@ def get_c_lmlpmp(min_ell,
 
                 xi_T_lm = cur_tilde_xi[0] * wigner_D_l_m_plus2 + cur_tilde_xi[1] * wigner_D_l_m_minus2
                 xi_E_lm = xi_T_lm   #Not (-1) because the CAMB convention in the transfer functions
-                xi_B_lm = cur_tilde_xi[0] * wigner_D_l_m_plus2 - cur_tilde_xi[1] * wigner_D_l_m_minus2
+                xi_B_lm = -(cur_tilde_xi[0] * wigner_D_l_m_plus2 - cur_tilde_xi[1] * wigner_D_l_m_minus2) # Minus signal problem 
 
                 for ell_p in range(l_start, ell_p_range[1] + 1):
 
@@ -268,7 +269,7 @@ def get_c_lmlpmp(min_ell,
 
                         xi_T_lm_p = cur_tilde_xi[0] * wigner_D_l_m_p_plus2 + cur_tilde_xi[1] * wigner_D_l_m_p_minus2
                         xi_E_lm_p = xi_T_lm_p #Not (-1) because the CAMB convention in the transfer functions
-                        xi_B_lm_p = cur_tilde_xi[0] * wigner_D_l_m_p_plus2 - cur_tilde_xi[1] * wigner_D_l_m_p_minus2
+                        xi_B_lm_p = -(cur_tilde_xi[0] * wigner_D_l_m_p_plus2 - cur_tilde_xi[1] * wigner_D_l_m_p_minus2) # Minus signal problem 
                                                                         
                         Xi_TT = xi_T_lm * conjugate(xi_T_lm_p)
                         Xi_EE = xi_E_lm * conjugate(xi_E_lm_p)
@@ -431,6 +432,7 @@ def get_c_lmlpmp(min_ell,
     C_lmlpmp *= pi*pi / (2 * V) 
 
     return C_lmlpmp
+
 
 
 

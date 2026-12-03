@@ -1,5 +1,5 @@
-from .tools import *
-from .topology import Topology
+from ..src.tools import *
+from ..src.topology import Topology
 import numpy as np
 from numpy import pi, sin, tan, sqrt, conjugate, exp, dot
 from numba import njit, prange, jit
