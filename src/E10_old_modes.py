@@ -5,7 +5,7 @@ from numpy import pi, sin, tan, sqrt, conjugate, exp, dot
 from numba import njit, prange, jit
 from numba_progress import ProgressBar
 
-class E8(Topology):
+class E10(Topology):
   def __init__(self, param, debug=True, make_run_folder = False):
     L_LSS = 13824.9 * 2
     self.LAx = param['LAx'] * L_LSS
@@ -15,13 +15,13 @@ class E8(Topology):
     self.LCy = param['LCy'] * L_LSS
     self.x0 = param['x0'] * L_LSS
  
-    self.V = 4 * self.LAx * self.LBz * self.LCy
+    self.V = 2 * self.LAx * self.LBz * self.LCy
     self.l_max = param['l_max']
     self.l_min = param['l_min']
 
     self.param = param
     
-    print('Running - E8 l_max={}_LAx_{}_LAy_{}_LBx_{}_LBz_{}_LCy_{}_x_{}_y_{}_z_{}'.format(self.l_max, 
+    print('Running - E10 l_max={}_LAx_{}_LAy_{}_LBx_{}_LBz_{}_LCy_{}_x_{}_y_{}_z_{}'.format(self.l_max, 
     int(self.LAx), int(self.LAy), 
     int(self.LBx), int(self.LBz), int(self.LCy), 
     "{:.2f}".format(param['x0'][0]),
@@ -96,7 +96,7 @@ class E8(Topology):
     k_amp, phi, theta, self.tilde_xi, self.subspace1_interval, self.subspace2_interval, self.subspace3_interval, self.subspace4_interval = get_list_of_k_phi_theta(max(self.k_max_list), self.k_list[0], self.LAx, 
                                                                        self.LAy, self.LBx, self.LBz, self.LCy, self.x0)
     return k_amp, phi, theta 
-  
+ 
 
 #@njit(parallel = False)
 def get_list_of_k_phi_theta(k_max, k_min, LAx, LAy, LBx, LBz, LCy, x0):
@@ -106,7 +106,7 @@ def get_list_of_k_phi_theta(k_max, k_min, LAx, LAy, LBx, LBz, LCy, x0):
     M_B = np.array([[-1, 0, 0], [0, 1, 0], [0, 0, 1]])
 
     n_x_max = int(np.ceil(k_max * LAx / pi))
-    n_y_max = int(np.ceil(k_max * LCy / pi))
+    n_y_max = int(np.ceil(k_max * LCy / (2 * pi)))
     n_z_max = int(np.ceil(k_max * LBz / pi))
  
     list_length = n_x_max * n_y_max * n_z_max * 8
@@ -117,7 +117,7 @@ def get_list_of_k_phi_theta(k_max, k_min, LAx, LAy, LBx, LBz, LCy, x0):
     tilde_xi = np.zeros((list_length, 4), dtype=np.complex128)
 
     T_A = np.array([LAx, LAy, 0])
-    T_B = np.array([LBx, 0, LBz])
+    T_B = np.array([LBx, LCy/2, LBz])
 
     cur_index = 0
 
@@ -127,7 +127,7 @@ def get_list_of_k_phi_theta(k_max, k_min, LAx, LAy, LBx, LBz, LCy, x0):
     for (n_x, n_y, n_z) in modes_N1:
 
         k_x = (np.pi * n_x) / LAx
-        k_y = (np.pi * n_y) / LCy
+        k_y = 2 * (np.pi * n_y) / LCy
         k_z = (np.pi * n_z) / LBz     
 
         k_vec = np.array([k_x, k_y, k_z])
@@ -149,15 +149,12 @@ def get_list_of_k_phi_theta(k_max, k_min, LAx, LAy, LBx, LBz, LCy, x0):
     subspace1_interval = [0, cur_index]
 
     # 2 Subspace 
-    # Tensor modes: on k_y = 0 the stabilizer is M_A, which swaps helicity +-2, so there is one invariant
-    # mode for every n_x and n_z (the parity filters are the scalar rule). Each orbit {k, M_B k} is listed
-    # once (n_x >= 1) and evaluated with the generic (subspace 4) formula, see tilde_xi below.
-    modes_N2 = [(n_x, 0, n_z) for n_x in range(1, n_x_max+1) for n_z in range(-n_z_max, n_z_max+1)]
+    modes_N2 = [(n_x, 0, n_z) for n_x in range(-n_x_max, n_x_max+1) if n_x % 2 == 0 and n_x != 0 for n_z in range(-n_z_max, n_z_max+1) if n_z % 2 == 0]
 
     for (n_x, n_y, n_z) in modes_N2:
 
         k_x = (np.pi * n_x) / LAx
-        k_y = (np.pi * n_y) / LCy
+        k_y = 2 * (np.pi * n_y) / LCy
         k_z = (np.pi * n_z) / LBz     
 
         k_vec = np.array([k_x, k_y, k_z])
@@ -171,25 +168,20 @@ def get_list_of_k_phi_theta(k_max, k_min, LAx, LAy, LBx, LBz, LCy, x0):
         phi[cur_index] = phi_null
         theta[cur_index] = theta_null
 
-        # generic phases (as in subspace 4), times 1/sqrt(2): the orbit has half the points of a generic one
-        tilde_xi[cur_index, 0] = np.exp(-1j * k_vec @ x0) / np.sqrt(2)
-        tilde_xi[cur_index, 1] = np.exp(1j * k_vec @ (T_A - (M_A @ x0))) / np.sqrt(2)
-        tilde_xi[cur_index, 2] = np.exp(1j * k_vec @ (T_B - (M_B @ x0))) / np.sqrt(2)
-        tilde_xi[cur_index, 3] = (np.exp(1j * k_vec @ ((M_B @ T_A) + T_B - (M_B @ M_A @ x0)))) / np.sqrt(2)
+        tilde_xi[cur_index, 0] = np.exp(-1j * k_vec @ x0)
+        tilde_xi[cur_index, 1] = np.exp(1j * k_vec @ (T_A + T_B - (M_B @ x0))) 
 
         cur_index += 1
 
-    subspace2_interval = [subspace1_interval[1], subspace1_interval[1]]   # empty: N2 modes are computed in the subspace 4 loop
+    subspace2_interval = [subspace1_interval[1], cur_index]
 
     # 3 Subspace 
-    # Tensor modes: on k_x = 0 the stabilizer is M_B (one invariant mode for every n_y, n_z).
-    # Each orbit {k, M_A k} is listed once (n_y >= 1) and evaluated with the generic (subspace 4) formula.
-    modes_N3 = [(0, n_y, n_z) for n_y in range(1, n_y_max+1) for n_z in range(-n_z_max, n_z_max+1)]
+    modes_N3 = [(0, n_y, n_z) for n_y in range(-n_y_max, n_y_max+1) if n_y != 0 for n_z in range(-n_z_max, n_z_max+1) if (n_y + n_z) % 2 == 0]
 
     for (n_x, n_y, n_z) in modes_N3:
 
         k_x = (np.pi * n_x) / LAx
-        k_y = (np.pi * n_y) / LCy
+        k_y = 2 * (np.pi * n_y) / LCy
         k_z = (np.pi * n_z) / LBz     
 
         k_vec = np.array([k_x, k_y, k_z])
@@ -203,15 +195,12 @@ def get_list_of_k_phi_theta(k_max, k_min, LAx, LAy, LBx, LBz, LCy, x0):
         phi[cur_index] = phi_null
         theta[cur_index] = theta_null
 
-        # generic phases (as in subspace 4), times 1/sqrt(2): the orbit has half the points of a generic one
-        tilde_xi[cur_index, 0] = np.exp(-1j * k_vec @ x0) / np.sqrt(2)
-        tilde_xi[cur_index, 1] = np.exp(1j * k_vec @ (T_A - (M_A @ x0))) / np.sqrt(2)
-        tilde_xi[cur_index, 2] = np.exp(1j * k_vec @ (T_B - (M_B @ x0))) / np.sqrt(2)
-        tilde_xi[cur_index, 3] = (np.exp(1j * k_vec @ ((M_B @ T_A) + T_B - (M_B @ M_A @ x0)))) / np.sqrt(2)
+        tilde_xi[cur_index, 0] = np.exp(-1j * k_vec @ x0)
+        tilde_xi[cur_index, 1] = np.exp(1j * k_vec @ (T_A + T_B - (M_A @ x0))) 
 
         cur_index += 1
 
-    subspace3_interval = [subspace1_interval[1], subspace1_interval[1]]   # empty: N3 modes are computed in the subspace 4 loop
+    subspace3_interval = [subspace2_interval[1], cur_index]
 
     # 4 Subspace
     modes_N4 = [(n_x, n_y, n_z) for n_x in range(1, n_x_max+1) for n_y in range(1, n_y_max+1) for n_z in range(-n_z_max, n_z_max+1)]
@@ -219,7 +208,7 @@ def get_list_of_k_phi_theta(k_max, k_min, LAx, LAy, LBx, LBz, LCy, x0):
     for (n_x, n_y, n_z) in modes_N4:
 
         k_x = (np.pi * n_x) / LAx
-        k_y = (np.pi * n_y) / LCy
+        k_y = 2 * (np.pi * n_y) / LCy
         k_z = (np.pi * n_z) / LBz     
 
         k_vec = np.array([k_x, k_y, k_z])
@@ -236,11 +225,11 @@ def get_list_of_k_phi_theta(k_max, k_min, LAx, LAy, LBx, LBz, LCy, x0):
         tilde_xi[cur_index, 0] = np.exp(-1j * k_vec @ x0)
         tilde_xi[cur_index, 1] = np.exp(1j * k_vec @ (T_A - (M_A @ x0))) 
         tilde_xi[cur_index, 2] = np.exp(1j * k_vec @ (T_B - (M_B @ x0))) 
-        tilde_xi[cur_index, 3] = np.exp(1j * k_vec @ ((M_B @ T_A) + T_B - (M_B @ M_A @ x0)))
+        tilde_xi[cur_index, 3] = np.exp(1j * k_vec @ ((M_B @ T_A) + T_B - (M_A @ M_B @ x0)))
 
         cur_index += 1
 
-    subspace4_interval = [subspace1_interval[1], cur_index]   # N2 + N3 + N4 modes
+    subspace4_interval = [subspace3_interval[1], cur_index]
 
     k_amp = k_amp[:cur_index]
     phi = phi[:cur_index]   
@@ -322,7 +311,7 @@ def get_c_lmlpmp(min_ell,
 
                 xi_T_lm = cur_tilde_xi[0] * wigner_D_l_m_plus2 + cur_tilde_xi[1] * wigner_D_l_m_minus2
                 xi_E_lm = xi_T_lm #Not (-1) because the CAMB convention in the transfer functions
-                xi_B_lm = -(cur_tilde_xi[0] * wigner_D_l_m_plus2 - cur_tilde_xi[1] * wigner_D_l_m_minus2)  # same B sign convention as subspaces 2-4
+                xi_B_lm = cur_tilde_xi[0] * wigner_D_l_m_plus2 - cur_tilde_xi[1] * wigner_D_l_m_minus2
 
                 for ell_p in range(l_start, ell_p_range[1] + 1):
 
@@ -345,7 +334,7 @@ def get_c_lmlpmp(min_ell,
     
                         xi_T_lm_p = cur_tilde_xi[0] * wigner_D_l_m_p_plus2 + cur_tilde_xi[1] * wigner_D_l_m_p_minus2
                         xi_E_lm_p = xi_T_lm_p #Not (-1) because the CAMB convention in the transfer functions
-                        xi_B_lm_p = -(cur_tilde_xi[0] * wigner_D_l_m_p_plus2 - cur_tilde_xi[1] * wigner_D_l_m_p_minus2)  # same B sign convention as subspaces 2-4
+                        xi_B_lm_p = cur_tilde_xi[0] * wigner_D_l_m_p_plus2 - cur_tilde_xi[1] * wigner_D_l_m_p_minus2
                                                                         
                         Xi_TT = xi_T_lm * conjugate(xi_T_lm_p)
                         Xi_EE = xi_E_lm * conjugate(xi_E_lm_p)
@@ -738,5 +727,4 @@ def get_c_lmlpmp(min_ell,
     C_lmlpmp *= pi*pi / ((2 * V))
 
     return C_lmlpmp
-
 
